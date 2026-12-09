@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------
+# Investment Policy Statement (machine-enforced part).
+# These limits are checked in code before any order is accepted
+# (pm/risk.py) and again when the PM's branches are merged (pm/ops/ingest.py).
+# The PM agent can NOT change this file through its scheduled runs:
+# only a human-reviewed commit to main can.
+#
+# STATUS: DEFAULTS. Values marked [PROFILE] are placeholders until the
+# investor profile (age, goals, horizon, risk tolerance) is supplied.
+# ---------------------------------------------------------------------------
+
+profile:                        # [PROFILE] filled from the investor questionnaire
+  horizon_years: null
+  objective: null               # e.g. "long-term growth, beat Nifty 50 after costs"
+  max_tolerable_drawdown_pct: null
+  notes: ""
+
+instruments:
+  stocks: true
+  etfs: true
+  derivatives: false            # never (cash-only, no F&O)
+  short_selling: false          # never
+  leverage: false               # never
+  universe_files:               # tradable universe (config/universe/*.csv)
+    - nifty500.csv
+    - etfs.csv
+  blacklist: []                 # symbols never to trade
+  min_price: 20                 # ₹ — avoid penny stocks
+  min_avg_traded_value_cr: 5    # 20-day average traded value, ₹ crore/day
+
+allocation:                     # [PROFILE] core-satellite targets
+  core_etf_target_pct: 40       # broad index / gold ETFs
+  satellite_target_pct: 55      # individual stock ideas
+  cash_target_pct: 5
+  rebalance_band_pct: 10        # rebalance when a sleeve drifts more than this
+
+risk:
+  max_position_pct: 25          # any single stock (ETFs: max_etf_position_pct)
+  max_etf_position_pct: 50
+  max_sector_pct: 40
+  min_cash_pct: 2               # cash floor after any buy
+  max_order_value_pct: 30       # single order size vs NAV
+  require_stop_loss: true       # every stock buy needs a protective stop
+  allow_stop_widening: false    # stops may be tightened, never loosened
+  stop_required_for_etfs: false
+  max_risk_per_trade_pct: 2.0   # (entry − stop) × qty ≤ 2% of NAV
+  max_orders_per_day: 8
+  max_buys_per_week: 6          # anti-churn
+  cooldown_days_after_stopout: 10
+  drawdown_brake_pct: 15        # NAV drawdown from peak beyond this → no new buys
+  max_positions: 10

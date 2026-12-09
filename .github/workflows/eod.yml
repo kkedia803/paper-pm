@@ -1,0 +1,46 @@
+name: eod
+# End of day (16:20 IST): final engine pass, corporate actions, official NSE closing prices,
+# NAV history, daily report, dashboard exports, Telegram summary.
+on:
+  schedule:
+    - cron: "50 10 * * 1-5"       # 16:20 IST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Trading date YYYY-MM-DD (default: today IST)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-writer
+  cancel-in-progress: false
+
+jobs:
+  eod:
+    # Dormant until the repository variable PM_ENABLED is set to "true" (no runner, no minutes).
+    if: vars.PM_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Git identity
+        run: |
+          git config user.name "paper-pm-bot"
+          git config user.email "paper-pm-bot@users.noreply.github.com"
+      - name: Ingest PM branches
+        run: python -m pm -v ingest
+      - name: End of day
+        run: python -m pm -v eod --commit ${{ inputs.date && format('--date {0}', inputs.date) || '' }}

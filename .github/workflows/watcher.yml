@@ -1,0 +1,52 @@
+name: watcher
+# Deterministic market watcher: every 15 min during NSE hours (09:15–15:30 IST = 03:45–10:00 UTC).
+# Ingests the PM's branches, runs the matching engine, values the portfolio, sends alerts,
+# escalates to the Claude PM when needed, and commits state. No AI runs here.
+on:
+  schedule:
+    - cron: "45 3 * * 1-5"        # 09:15 IST
+    - cron: "*/15 4-9 * * 1-5"    # 09:30 … 15:15 IST
+    - cron: "0,15 10 * * 1-5"     # 15:30, 15:45 IST (final bars, DAY-order expiry)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the market is closed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-writer
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    # Dormant until the repository variable PM_ENABLED is set to "true" (no runner, no minutes).
+    if: vars.PM_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CLAUDE_ROUTINE_FIRE_URL: ${{ secrets.CLAUDE_ROUTINE_FIRE_URL }}
+      CLAUDE_ROUTINE_TOKEN: ${{ secrets.CLAUDE_ROUTINE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Git identity
+        run: |
+          git config user.name "paper-pm-bot"
+          git config user.email "paper-pm-bot@users.noreply.github.com"
+      - name: Ingest PM branches
+        run: python -m pm -v ingest
+      - name: Watch
+        run: python -m pm -v watch --commit ${{ inputs.force && '--force' || '' }}

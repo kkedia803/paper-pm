@@ -1,0 +1,3 @@
+# Append-only logs: concurrent appends from the watcher and the PM agent merge without conflicts.
+state/events.jsonl merge=union
+state/alerts.jsonl merge=union

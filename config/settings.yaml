@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# paper-pm system settings (mechanics, not investment policy).
+# Investment/risk rules live in config/policy.yaml.
+# Changes to this file must go through a reviewed commit to main by a human.
+# ---------------------------------------------------------------------------
+
+mode: paper            # paper | live   (live requires a broker adapter in pm/broker/live.py)
+account:
+  name: paper-pm
+  currency: INR
+  starting_capital: 10000
+
+trading:
+  paused: false        # HUMAN KILL SWITCH: true blocks all new BUY orders (sells/stops keep working)
+
+market:
+  timezone: Asia/Kolkata
+  open: "09:15"
+  close: "15:30"
+  # Optional exchange holidays (YYYY-MM-DD). The system also infers holidays from
+  # missing market data, so this list is a convenience, not a requirement.
+  holidays: []
+
+data:
+  provider: yahoo              # yahoo | (future: kite, upstox, angel)
+  bar_minutes: 5               # intraday bar size used for order matching
+  eod_source: nse_bhavcopy     # official NSE closing prices; falls back to yahoo
+  benchmark: "^NSEI"           # Nifty 50
+  benchmark_broad: "^CRSLDX"   # Nifty 500
+  volatility_index: "^INDIAVIX"
+  watchlist: []                # extra symbols the watcher always tracks
+
+execution:                     # paper-fill realism
+  slippage_bps: 5              # adverse slippage on market & stop fills (0.05%)
+  participation_rate: 0.10     # max share of a bar's volume one order may take
+  limit_requires_trade_through: true   # limit buy fills only if price trades BELOW limit
+  tick_size: 0.05
+  gtc_days: 365                # GTT-style orders expire after this many days
+
+costs:                         # Indian equity delivery (NSE) — verify against your broker
+  brokerage:
+    pct: 0.0                   # % of turnover per order (0 = discount-broker free delivery)
+    flat: 0.0                  # flat ₹ per executed order
+    cap: 20.0                  # max ₹ per order when pct is used
+  stt_pct: 0.1                 # buy and sell, delivery
+  exchange_txn_pct: 0.00297    # NSE transaction charge
+  sebi_fee_per_crore: 10
+  stamp_duty_buy_pct: 0.015
+  gst_pct: 18                  # on brokerage + exchange + SEBI fees
+  dp_charge_per_scrip_day: 15.34   # depository charge per scrip per day on sells
+tax:
+  stcg_pct: 20                 # equity held ≤ 12 months
+  ltcg_pct: 12.5               # equity held > 12 months
+  ltcg_exemption: 125000       # per financial year
+  ltcg_holding_days: 365
+
+alerts:
+  telegram: true               # needs TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID secrets
+  holding_move_pct: 5          # alert when a holding moves ±5% intraday
+  escalate_move_pct: 7         # ...and wake the PM at ±7%
+  portfolio_drop_pct: 3        # portfolio day change ≤ -3% → escalate
+  index_drop_pct: 2.5          # Nifty day change ≤ -2.5% → escalate
+  near_stop_pct: 2             # holding within 2% of its stop-loss
+  stale_data_minutes: 40
+
+escalation:                    # wakes the Claude PM via a scheduled task's API trigger
+  enabled: true                # needs CLAUDE_ROUTINE_FIRE_URL + CLAUDE_ROUTINE_TOKEN secrets
+  max_per_day: 4
+  min_gap_minutes: 60
+  beta_header: experimental-cc-routine-2026-04-01
+
+dashboard:
+  google_sheet_id: ""          # filled once the dashboard sheet is created

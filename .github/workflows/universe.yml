@@ -1,0 +1,34 @@
+name: universe
+# Refresh Nifty 50 / Nifty 500 constituent lists (index rebalances happen semi-annually).
+on:
+  schedule:
+    - cron: "17 4 1 * *"          # 1st of each month, 09:47 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-writer
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pm universe refresh
+      - name: Commit if changed
+        run: |
+          git config user.name "paper-pm-bot"
+          git config user.email "paper-pm-bot@users.noreply.github.com"
+          git add config/universe
+          git diff --cached --quiet || (git commit -m "universe: refresh index constituents" && git push origin HEAD:main)

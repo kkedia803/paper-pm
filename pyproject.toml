@@ -1,0 +1,19 @@
+[project]
+name = "paper-pm"
+version = "0.1.0"
+description = "Autonomous, policy-guarded portfolio manager for Indian equities (paper or live)"
+requires-python = ">=3.11"
+dependencies = ["yfinance>=1.0", "pandas>=2.2", "numpy>=1.26", "pyyaml>=6.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pm = "pm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
