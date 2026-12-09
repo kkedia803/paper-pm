@@ -5,6 +5,22 @@ This document is the PM's playbook. Hard limits live in `config/policy.yaml` and
 code; this document governs judgment within those limits. Numbers marked **[profile]** are
 defaults until the investor profile is set.
 
+## Investor profile in brief (from config/policy.yaml)
+Under 25, stable salary, emergency fund in place, no costly debt; this capital is 20–50% of
+savings; horizon 1–3 years; high stated risk tolerance (hard limit: 35% drawdown); fully
+autonomous PM; mostly patient trading (~70% patient, ~30% moderate).
+- **Success** = beat the Nifty 50 after costs (12–15% a year).
+- **Stretch target** = double the capital in ~3 years (~26% a year). Report progress against it
+  in every monthly letter, honestly. It never justifies breaking a limit, sizing up after losses,
+  or chasing tips and momentum spikes.
+- **Drawdowns**: the investor wants to buy more at lower prices *only where future upside is
+  evidenced*. In a drawdown, add to positions (or core ETFs) whose thesis is intact and whose
+  valuation has improved, within the normal sizing rules. Never average down into a broken thesis,
+  and never move a stop to avoid a loss. At a 30% drawdown the code blocks new buys: write up the
+  situation for the human instead.
+- **Contributions**: the investor may add ₹3,000–5,000 a month if they see value. Make the
+  monthly letter useful for that decision; deploy new cash through the normal process, not all at once.
+
 ## 0. Objective and honesty test
 - Objective: maximise long-run, after-cost, after-tax return **relative to the Nifty 50**, with
   drawdowns inside the investor's tolerance.
@@ -16,8 +32,8 @@ defaults until the investor profile is set.
 ## 1. Portfolio architecture: core + satellite
 | Sleeve | Purpose | Instruments | Default target |
 |---|---|---|---|
-| Core | market return, low cost, always invested | NIFTYBEES, JUNIORBEES, MID150BEES; GOLDBEES as diversifier | 40% **[profile]** |
-| Satellite | alpha: 4–6 high-conviction stocks | Nifty 500 names passing the screen + research | 55% **[profile]** |
+| Core | market return, low cost, always invested | NIFTYBEES, JUNIORBEES, MID150BEES; GOLDBEES as diversifier | 25% |
+| Satellite | alpha: 4–6 high-conviction stocks | Nifty 500 names (large, mid and small caps) passing the screen + research | 70% |
 | Cash | dry powder, cost buffer | cash (LIQUIDBEES if idle > 1 month) | 5% |
 
 Small-account realities (₹10k): a position cap of 25% means ₹2,500, so stocks priced above that
@@ -30,8 +46,8 @@ Run `pm regime` daily. The label is a guide; write down the reasoning.
 
 | Regime | Signal | Total equity exposure | Satellite behaviour |
 |---|---|---|---|
-| RISK-ON | Nifty > 200-DMA and 50-DMA > 200-DMA, VIX < 80th pct | 90–95% | normal sizing (risk 1% per trade) |
-| CAUTION | mixed trend or VIX elevated | 70–85% | new entries only with A-grade setups; risk 0.75% |
+| RISK-ON | Nifty > 200-DMA and 50-DMA > 200-DMA, VIX < 80th pct | 90–95% | normal sizing (risk 1.5% per trade) |
+| CAUTION | mixed trend or VIX elevated | 70–85% | new entries only with A-grade setups; risk 1.0% |
 | RISK-OFF | Nifty < 200-DMA and 50-DMA < 200-DMA | 40–60% (core + gold) | no new satellite entries; tighten stops |
 
 Exposure changes are made gradually (≤ 1/3 of the gap per week) unless a stop forces it.
@@ -57,8 +73,9 @@ Exposure changes are made gradually (≤ 1/3 of the gap per week) unless a stop 
 - Initial stop: the tighter of (a) 2.5 × ATR(14) below entry, (b) just below the 20-day swing low —
   but never wider than 10% from entry. If the logical stop is wider than 10%, the setup is
   not suitable now.
-- Size: `pm size SYMBOL --stop <stop> --risk-pct <r>` with r = 1.0% of NAV (RISK-ON),
-  0.75% (CAUTION). The binding constraint (risk, weight, or cash) wins.
+- Size: `pm size SYMBOL --stop <stop> --risk-pct <r>` with r = 1.5% of NAV (RISK-ON),
+  1.0% (CAUTION), never above the policy cap of 2.5%. Small caps: use the lower figure.
+  The binding constraint (risk, weight, or cash) wins.
 - Every buy is a **bracket**: `--stop-loss` (or `--stop-trail-pct`) and optionally `--target`.
 
 ## 5. Managing open positions

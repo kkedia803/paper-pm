@@ -5,47 +5,65 @@
 # The PM agent can NOT change this file through its scheduled runs:
 # only a human-reviewed commit to main can.
 #
-# STATUS: DEFAULTS. Values marked [PROFILE] are placeholders until the
-# investor profile (age, goals, horizon, risk tolerance) is supplied.
+# STATUS: SET from the investor questionnaire of 2026-12-09.
 # ---------------------------------------------------------------------------
 
-profile:                        # [PROFILE] filled from the investor questionnaire
-  horizon_years: null
-  objective: null               # e.g. "long-term growth, beat Nifty 50 after costs"
-  max_tolerable_drawdown_pct: null
-  notes: ""
+profile:
+  questionnaire_date: "2026-12-09"
+  age_band: "under 25"
+  income: "salaried, stable"
+  safety_net: "emergency fund in place, no high-interest debt"
+  share_of_savings: "20-50%"
+  horizon_years: 3                    # investor said 1-3 years; plan for 3, stay liquid
+  objective: >-
+    Growth. Success = beat the Nifty 50 after costs (12-15% a year).
+    Stretch target: double the capital in ~3 years (~26% a year); tracked openly,
+    never pursued by breaking these limits. Learning is an explicit goal:
+    every decision is journaled with its reasoning.
+  success_return_pct: 13              # yearly, after costs
+  stretch_target: "2x capital in ~3 years"
+  max_tolerable_drawdown_pct: 35      # investor: "bigger is fine"; capped because horizon is short
+                                      # and this is a large share of savings
+  drawdown_response: >-
+    Buy more at lower prices only where future upside is evidenced (thesis intact,
+    valuation better); never average down into a broken thesis.
+  contributions: "possible ₹3,000-5,000/month if the investor sees value; recorded only by the human (pm deposit)"
+  activity: "mostly patient (~70%), sometimes moderate (~30%): a few trades a month, occasional weekly adjustments"
+  autonomy: "full: the PM trades within this policy and reports afterwards"
+  reporting: "Telegram alerts on fills/stops, daily summary, weekly report, monthly letter"
+  exclusions: none
 
 instruments:
   stocks: true
-  etfs: true
-  derivatives: false            # never (cash-only, no F&O)
-  short_selling: false          # never
-  leverage: false               # never
-  universe_files:               # tradable universe (config/universe/*.csv)
+  etfs: true                          # incl. gold/silver ETFs
+  derivatives: false                  # never (cash-only, no F&O)
+  short_selling: false                # never
+  leverage: false                     # never
+  universe_files:                     # Nifty 500 = large + mid + small caps, plus curated ETFs
     - nifty500.csv
     - etfs.csv
-  blacklist: []                 # symbols never to trade
-  min_price: 20                 # ₹ — avoid penny stocks
-  min_avg_traded_value_cr: 5    # 20-day average traded value, ₹ crore/day
+  blacklist: []                       # investor: no exclusions
+  min_price: 20                       # ₹, avoid penny stocks
+  min_avg_traded_value_cr: 5          # 20-day average traded value, ₹ crore/day
 
-allocation:                     # [PROFILE] core-satellite targets
-  core_etf_target_pct: 40       # broad index / gold ETFs
-  satellite_target_pct: 55      # individual stock ideas
+allocation:                           # growth-oriented core-satellite
+  core_etf_target_pct: 25             # broad index / gold ETFs
+  satellite_target_pct: 70            # individual stock ideas
   cash_target_pct: 5
-  rebalance_band_pct: 10        # rebalance when a sleeve drifts more than this
+  rebalance_band_pct: 10              # rebalance when a sleeve drifts more than this
 
 risk:
-  max_position_pct: 25          # any single stock (ETFs: max_etf_position_pct)
-  max_etf_position_pct: 50
+  max_position_pct: 25                # any single stock (ETFs: max_etf_position_pct)
+  max_etf_position_pct: 40
   max_sector_pct: 40
-  min_cash_pct: 2               # cash floor after any buy
-  max_order_value_pct: 30       # single order size vs NAV
-  require_stop_loss: true       # every stock buy needs a protective stop
-  allow_stop_widening: false    # stops may be tightened, never loosened
+  min_cash_pct: 2                     # cash floor after any buy
+  max_order_value_pct: 30             # single order size vs NAV
+  require_stop_loss: true             # every stock buy needs a protective stop
+  allow_stop_widening: false          # stops may be tightened, never loosened
   stop_required_for_etfs: false
-  max_risk_per_trade_pct: 2.0   # (entry − stop) × qty ≤ 2% of NAV
-  max_orders_per_day: 8
-  max_buys_per_week: 6          # anti-churn
+  max_risk_per_trade_pct: 2.5         # (entry − stop) × qty ≤ 2.5% of NAV (aggressive profile)
+  max_orders_per_day: 6
+  max_buys_per_week: 4                # mostly-patient style; limits churn and cost drag
   cooldown_days_after_stopout: 10
-  drawdown_brake_pct: 15        # NAV drawdown from peak beyond this → no new buys
-  max_positions: 10
+  drawdown_brake_pct: 30              # NAV 30% below peak → no new buys until reviewed with the human
+  max_positions: 8

@@ -90,7 +90,7 @@ def test_risk_universe_liquidity_drawdown_pause(ctx):
     assert _check(ctx, st, ok, 290).ok                  # ETF: no stop required by default policy
     assert not _check(ctx, st, {**ok, "symbol": "NOTREAL"}, 290).ok
     assert not _check(ctx, st, ok, 290, adv=0.5).ok      # illiquid
-    assert not _check(ctx, st, ok, 290, peak=13000).ok   # 23% drawdown > brake
+    assert not _check(ctx, st, ok, 290, peak=15000).ok   # 33% drawdown > brake
     st2 = replay([opened(10000), ev("TRADING_PAUSED", {"reason": "test"}, T(9, 9, 0))])
     assert not _check(ctx, st2, ok, 290).ok
     sell = {"symbol": "NIFTYBEES", "side": "SELL", "qty": 1, "type": "MARKET"}
