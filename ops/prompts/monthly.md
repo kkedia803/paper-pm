@@ -1,5 +1,6 @@
 # Monthly review (first Saturday of the month, after the weekly review)
 
+0. **Setup** — `pip install -q -r requirements.txt` (fresh environment every run).
 1. **Investor letter** — `reports/weekly/<date>-monthly-letter.md`: month and since-inception
    returns vs Nifty 50 / index shadow (TWR and XIRR), risk metrics, best/worst decisions,
    costs and taxes incurred (realized STCG/LTCG), current portfolio and outlook. Plain language:

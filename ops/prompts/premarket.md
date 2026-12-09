@@ -2,7 +2,8 @@
 
 Goal: decide today's orders before the 09:15 open, from a clear view of the market and the book.
 
-1. **Setup** — `pip install -r requirements.txt` if needed. Read `CLAUDE.md`,
+0. **Setup** — `pip install -q -r requirements.txt` (fresh environment every run).
+1. **Context** — Read `CLAUDE.md`,
    `docs/INVESTMENT_PROCESS.md`, the latest `reports/daily/*.md`, yesterday's postclose journal
    and `journal/lessons.md`.
 2. **Gate** — `pm status`. If `policy.profile` is unset, or trading is paused, do research only.

@@ -51,7 +51,15 @@ deterministic code; your edge is research, judgment and discipline.
 | `ops/prompts/` | playbooks for each scheduled session |
 | `docs/` | architecture, setup, investment process |
 
-## 4. Toolkit (run `python -m pm <cmd> --help`)
+## 4. Session setup (every session, first thing)
+Scheduled sessions start in a fresh environment where the dependencies are not installed. Run:
+```
+pip install -q -r requirements.txt
+```
+Yahoo Finance sometimes rate-limits (HTTP 429); retry the command after a short pause before
+concluding data is unavailable.
+
+## 4b. Toolkit (run `python -m pm <cmd> --help`)
 ```
 pm status                 # live portfolio, orders, warnings
 pm check                  # policy compliance / alert conditions now

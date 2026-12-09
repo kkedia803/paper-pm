@@ -2,6 +2,7 @@
 
 Goal: step back, refresh the opportunity set, rebalance, and report to the investor.
 
+0. **Setup** — `pip install -q -r requirements.txt` (fresh environment every run).
 1. **Performance** — `pm perf`: week / since inception vs Nifty 50 and vs the index-shadow
    portfolio; Sharpe, drawdown, hit rate, cost drag, turnover. Be explicit about whether active
    management is adding value so far.

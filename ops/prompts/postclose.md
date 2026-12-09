@@ -2,6 +2,7 @@
 
 Goal: review the day, maintain risk, learn, and update the dashboard.
 
+0. **Setup** — `pip install -q -r requirements.txt` (fresh environment every run).
 1. **Setup** — read `CLAUDE.md`; read today's `reports/daily/<date>.md` (generated at 16:20)
    and today's premarket journal. If the daily report is missing, run `pm status` and note it.
 2. **Execution review** — `pm orders --all` (today), `pm trades`: did fills match intent?
