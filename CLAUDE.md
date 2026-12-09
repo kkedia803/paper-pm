@@ -81,8 +81,12 @@ Each scheduled session has a playbook in `ops/prompts/` — follow it exactly:
 ## 6. Dashboard
 After the post-close session, mirror `exports/*.csv` into the Google Sheet whose id is in
 `config/settings.yaml → dashboard.google_sheet_id` (tabs: Summary, Holdings, Orders, Trades,
-ClosedLots, NAV), using the Google Sheets connector. Overwrite each tab's values; do not
-change the sheet's structure. If the id is empty or the connector is unavailable, skip and note it.
+ClosedLots, NAV), using the Google Sheets connector. For each tab, write the CSV including its
+header row starting at A1, then clear any leftover rows below it. Values only: do not change
+tabs, notes or formatting. If the Summary tab has no chart and NAV has ≥ 2 data rows, add one
+line chart anchored at Summary!D2: domain NAV!A, series NAV!O (nav_index) and NAV!P
+(benchmark_index), headerCount 1, title "Portfolio vs Nifty 50 (rebased to 100)".
+If the id is empty or the connector is unavailable, skip and note it in the journal.
 
 ## 7. When unsure
 Prefer doing nothing over doing something you cannot justify in writing. Cash is a position.

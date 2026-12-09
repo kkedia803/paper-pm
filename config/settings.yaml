@@ -70,4 +70,4 @@ escalation:                    # wakes the Claude PM via a scheduled task's API 
   beta_header: experimental-cc-routine-2026-04-01
 
 dashboard:
-  google_sheet_id: ""          # filled once the dashboard sheet is created
+  google_sheet_id: "1txbGTGAGdeiw_Q6oAikBF7OcaGUh_7Nm0pJxsmmhHRg"   # "paper-pm dashboard"

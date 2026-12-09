@@ -34,8 +34,8 @@ the PM on high-severity alerts (max 4/day, ≥ 60 min apart — `settings.yaml �
 Scheduled sessions push to `claude/...` branches (the default); the **ingest** workflow
 validates and merges them. Do **not** give scheduled tasks permission to push to `main`.
 
-## 4. Google Sheet dashboard ☐
-Claude creates the sheet; its id goes into `config/settings.yaml → dashboard.google_sheet_id`.
+## 4. Google Sheet dashboard (done)
+The sheet "paper-pm dashboard" exists and its id is in `config/settings.yaml → dashboard.google_sheet_id`.
 The post-close session mirrors `exports/*.csv` into tabs Summary, Holdings, Orders, Trades,
 ClosedLots, NAV.
 
