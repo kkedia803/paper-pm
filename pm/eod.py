@@ -6,7 +6,7 @@ import json
 import logging
 from datetime import date, datetime, timedelta
 
-from .clock import iso, now_ist, session_close, session_open
+from .clock import iso, last_completed_session, now_ist, session_close, session_open
 from .config import Ctx
 from .data import get_provider
 from .data.base import MarketData
@@ -66,7 +66,9 @@ def detect_corporate_actions(ctx: Ctx, provider: MarketData, now: datetime, look
 def run_eod(ctx: Ctx, d: date | None = None, provider: MarketData | None = None, notify: bool = True,
             commit: bool = False) -> dict:
     now = now_ist()
-    d = d or now.date()
+    # GitHub's scheduler can run this hours late (even after midnight): always close the books
+    # for the last session that has actually finished, never a day that hasn't traded yet.
+    d = d or last_completed_session(now, ctx.settings["market"].get("holidays", []))
     s = ctx.settings
     provider = provider or get_provider(ctx)
     # 1. final engine pass for the session (fills on the last bars, DAY-order expiry)
@@ -144,5 +146,6 @@ def run_eod(ctx: Ctx, d: date | None = None, provider: MarketData | None = None,
         send_telegram("\n".join(msg))
     if commit:
         from .ops.gitsync import commit_state
-        commit_state(ctx, f"eod {d.isoformat()}: NAV {snap['nav']:.2f}")
+        commit_state(ctx, f"eod {d.isoformat()}: NAV {snap['nav']:.2f}" if traded_today
+                     else f"eod {d.isoformat()}: no trading data (holiday?), NAV row skipped")
     return {"snapshot": snap, "corporate_actions": ca, "traded_today": bool(traded_today)}

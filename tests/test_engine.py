@@ -104,3 +104,19 @@ def test_trailing_stop_ratchets_then_fires(ctx):
     sell = [e for e in new if e["type"] == "FILL" and e["data"]["side"] == "SELL"]
     assert sell, "trailing stop should fire after ratcheting to 108"
     assert 107 <= sell[0]["data"]["price"] <= 108
+
+
+def test_last_completed_session_handles_late_runs():
+    from pm.clock import last_completed_session
+    assert str(last_completed_session(T(10, 6, 39))) == "2026-12-09"   # Thu 06:39 → Wed's session
+    assert str(last_completed_session(T(10, 16, 20))) == "2026-12-10"  # Thu after close → Thu
+    assert str(last_completed_session(T(14, 1, 0))) == "2026-12-11"    # Mon 01:00 → Fri
+
+
+def test_overlapping_watchers_cannot_double_fill(ctx):
+    evs = [opened(100000), order("O1", "X", "BUY", 30, T(9, 10, 0), validity="GTC")]
+    b = bars(T(9, 10, 0), [(100, 100, 100, 100, 100), (100, 100, 100, 100, 1000)])
+    st_a = replay(evs); new_a = run_engine(st_a, {"X": b}, T(9, 11, 0), ctx.settings)
+    st_b = replay(evs); new_b = run_engine(st_b, {"X": b}, T(9, 11, 0), ctx.settings)  # second runner, same input
+    merged = replay(evs + new_a + new_b)
+    assert merged.position_qty("X") == st_a.position_qty("X") == 30

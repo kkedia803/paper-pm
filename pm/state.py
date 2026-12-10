@@ -241,6 +241,11 @@ class State:
         if qty <= 0 or qty > o.remaining:
             self._warn(ev, f"fill qty {qty} invalid (remaining {o.remaining})")
             return False
+        bar_ts = d.get("bar_ts")
+        if bar_ts and o.last_bar_ts and parse_ts(bar_ts) <= parse_ts(o.last_bar_ts):
+            # two watcher runs overlapped and both filled the same bar: keep only the first
+            self._warn(ev, f"duplicate fill for bar {bar_ts} ignored")
+            return False
         sym = o.symbol
         if o.side == "BUY":
             need = qty * price + total_cost

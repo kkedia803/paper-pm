@@ -52,6 +52,22 @@ def next_trading_day(d: date, holidays: list[str] | None = None) -> date:
     return d
 
 
+def prev_trading_day(d: date, holidays: list[str] | None = None) -> date:
+    d = d - timedelta(days=1)
+    while not is_trading_day(d, holidays):
+        d -= timedelta(days=1)
+    return d
+
+
+def last_completed_session(now: datetime, holidays: list[str] | None = None) -> date:
+    """The most recent session whose close has passed (EOD jobs may run late, even next morning)."""
+    now = to_ist(now)
+    today = now.date()
+    if is_trading_day(today, holidays) and now >= session_close(today):
+        return today
+    return prev_trading_day(today, holidays)
+
+
 def market_phase(now: datetime, holidays: list[str] | None = None) -> str:
     """'pre' | 'open' | 'post' | 'closed' (non-trading day)."""
     now = to_ist(now)
