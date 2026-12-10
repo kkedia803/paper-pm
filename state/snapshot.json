@@ -1,31 +1,53 @@
 {
-  "as_of": "2026-12-10T15:30:00+05:30",
+  "as_of": "2026-12-10T10:11:18+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
-  "nav": 10000.0,
-  "cash": 10000.0,
-  "cash_pct": 100.0,
-  "holdings_value": 0.0,
+  "nav": 10002.72,
+  "cash": 7636.64,
+  "cash_pct": 76.35,
+  "holdings_value": 2366.08,
   "deposits": 10000.0,
-  "total_pnl": 0.0,
-  "total_return_pct": 0.0,
+  "total_pnl": 2.72,
+  "total_return_pct": 0.03,
   "day_change": null,
   "day_change_pct": null,
-  "peak_nav": 10000.0,
+  "peak_nav": 10002.72,
   "drawdown_pct": 0.0,
   "realized_pnl": 0,
   "realized_stcg": 0,
   "realized_ltcg": 0,
-  "costs_paid": 0.0,
+  "costs_paid": 2.8,
   "dividends": 0.0,
-  "positions": [],
-  "sector_weights_pct": {},
+  "positions": [
+    {
+      "symbol": "NIFTYBEES",
+      "name": "Nippon India ETF Nifty 50 BeES",
+      "sector": "ETF - Broad Market",
+      "is_etf": true,
+      "qty": 8,
+      "avg_cost": 295.42,
+      "last": 295.76,
+      "value": 2366.08,
+      "weight_pct": 23.65,
+      "unrealized": 2.72,
+      "unrealized_pct": 0.12,
+      "day_change_pct": -0.04,
+      "stop": null,
+      "stop_distance_pct": null,
+      "target": null,
+      "held_since": "2026-12-10T09:20:00+05:30",
+      "price_is_stale": false
+    }
+  ],
+  "sector_weights_pct": {
+    "ETF - Broad Market": 23.65
+  },
   "open_orders": [],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": null,
-    "day_change_pct": null
+    "last": 25919.65,
+    "day_change_pct": 0.03
   },
   "warnings": []
 }
