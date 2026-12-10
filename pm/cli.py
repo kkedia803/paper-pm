@@ -292,6 +292,9 @@ def cmd_eod(ctx, a):
     from .eod import run_eod
     d = date.fromisoformat(a.date) if a.date else None
     r = run_eod(ctx, d, notify=not a.no_notify, commit=a.commit)
+    if r.get("error"):
+        print("✗ " + r["error"])
+        return 1          # non-zero exit turns the GitHub workflow red
     snap = r.get("snapshot")
     print(json.dumps({"traded_today": r.get("traded_today"), "nav": snap and snap["nav"],
                       "corporate_actions": len(r.get("corporate_actions", []))}, indent=2))

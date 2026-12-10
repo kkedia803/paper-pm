@@ -96,9 +96,31 @@ def run_eod(ctx: Ctx, d: date | None = None, provider: MarketData | None = None,
             closes[sym] = float(on_day["Close"].iloc[-1])
         if not before.empty:
             prev_close[sym] = float(before["Close"].iloc[-1])
-    traded_today = bench in hist and (hist[bench].index.date == d).any()
+    # Yahoo often lists the day's row before the close is final (Close = NaN), and the NSE archive
+    # can time out. Fall back to the last intraday bar of the session instead of ever valuing a
+    # holding at its purchase cost.
+    wanted = sorted(set(held) | {bench})
+    need = [x for x in wanted if x not in closes]
+    if need:
+        for sym, bl in provider.intraday_bars(need, d, s["data"]["bar_minutes"]).items():
+            day = [b for b in bl if b.ts.date() == d]
+            if day:
+                closes[sym] = day[-1].close
+                log.warning("%s: no official/daily close for %s, using last intraday bar %s",
+                            sym, d, day[-1].ts.strftime("%H:%M"))
+    # A session counts as traded if the benchmark has any row for the day (even one whose close is
+    # not final yet); a real holiday has no row at all. Missing prices on a traded day are an error,
+    # never a silent skip.
+    traded_today = bench in closes or (bench in hist and bool((hist[bench].index.date == d).any()))
     if not traded_today:
         log.info("no benchmark data for %s — market holiday? NAV row skipped", d)
+    unpriced = [x for x in wanted if x not in closes]
+    if traded_today and unpriced:
+        msg = f"EOD {d}: cannot price {', '.join(unpriced)}; NAV row NOT written. Re-run the eod workflow later."
+        log.error(msg)
+        if notify:
+            send_telegram(f"[paper-pm] {msg}")
+        return {"error": msg, "snapshot": w["snapshot"]}
 
     universe = load_universe(ctx.paths.universe, ctx.policy["instruments"]["universe_files"])
     nav_rows = read_nav(ctx.paths.nav)

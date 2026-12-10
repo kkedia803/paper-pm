@@ -21,17 +21,18 @@ INDEX_URLS = {
 
 def bhavcopy_rows(d: date, timeout: int = 15) -> list[dict]:
     url = BHAV_URL.format(d=d.strftime("%Y%m%d"))
-    try:
-        r = requests.get(url, headers=UA, timeout=timeout)
-        if r.status_code != 200:
-            log.info("bhavcopy %s: HTTP %s", d, r.status_code)
-            return []
-        z = zipfile.ZipFile(io.BytesIO(r.content))
-        text = z.read(z.namelist()[0]).decode()
-        return list(csv.DictReader(io.StringIO(text)))
-    except Exception as exc:
-        log.warning("bhavcopy %s failed: %s", d, exc)
-        return []
+    for attempt in range(2):
+        try:
+            r = requests.get(url, headers=UA, timeout=timeout)
+            if r.status_code != 200:
+                log.info("bhavcopy %s: HTTP %s", d, r.status_code)
+                return []          # not published yet: no point retrying
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+            text = z.read(z.namelist()[0]).decode()
+            return list(csv.DictReader(io.StringIO(text)))
+        except Exception as exc:
+            log.warning("bhavcopy %s attempt %d failed: %s", d, attempt + 1, exc)
+    return []
 
 
 def bhavcopy_closes(d: date) -> dict[str, float]:
