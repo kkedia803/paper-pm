@@ -1,0 +1,17 @@
+metric,value
+as_of,2026-12-10T15:30:00+05:30
+nav,10000.0
+cash,10000.0
+cash_pct,100.0
+deposits,10000.0
+total_pnl,0.0
+total_return_pct,0.0
+day_change_pct,
+drawdown_pct,0.0
+realized_pnl,0
+costs_paid,0.0
+dividends,0.0
+days,0
+closed_trades,0
+turnover_x,0.0
+cost_drag_pct,0.0
