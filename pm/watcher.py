@@ -143,8 +143,9 @@ def run_watch(ctx: Ctx, now: datetime | None = None, provider: MarketData | None
             with ctx.paths.alerts_log.open("a") as fh:
                 for a in fresh:
                     fh.write(dumps({"ts": iso(now), **a.to_dict()}) + "\n")
-        from .report import write_status
+        from .report import write_exports, write_status
         write_status(ctx, snap, state)
+        write_exports(ctx, snap, state)   # keeps the dashboard CSVs current between EOD runs
         if commit:
             from .ops.gitsync import commit_state
             n_f = sum(1 for e in new_events if e["type"] == "FILL")
