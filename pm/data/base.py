@@ -33,3 +33,7 @@ class MarketData(ABC):
 
     def fundamentals(self, symbol: str) -> dict:
         return {}
+
+    def calendar(self, symbol: str) -> dict:
+        """Upcoming events: {'earnings_date': 'YYYY-MM-DD'|None, 'ex_dividend': 'YYYY-MM-DD'|None}."""
+        return {}

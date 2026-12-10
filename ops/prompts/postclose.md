@@ -5,6 +5,7 @@ Goal: review the day, maintain risk, learn, and update the dashboard.
 0. **Setup** — `pip install -q -r requirements.txt` (fresh environment every run).
 1. **Context** — read `CLAUDE.md`; read today's `reports/daily/<date>.md` (generated at 16:20)
    and today's premarket journal. If the daily report is missing, run `pm status` and note it.
+1b. **News digest** — `pm news digest`: anything new on holdings since this morning (filings and results often come after 15:30). Plan responses before tomorrow's session.
 2. **Execution review** — `pm orders --all` (today), `pm trades`: did fills match intent?
    Slippage vs plan? Any rejections or expiries — why? Re-place only if the reason still holds.
 3. **Risk maintenance** — `pm check`. For each holding:

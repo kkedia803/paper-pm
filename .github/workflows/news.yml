@@ -1,0 +1,43 @@
+name: news
+# News layer: fetches free NSE/RBI/SEBI feeds, business-news RSS and per-holding Google News,
+# triages them, writes state/news/digest.md for the PM, and alerts on red flags for holdings.
+# Primary trigger: cron-job.org dispatch every 30 min (GitHub's own timer is unreliable).
+on:
+  schedule:
+    - cron: "5,35 1-16 * * 1-5"     # backup: 06:35-22:05 IST on weekdays
+    - cron: "5 */3 * * 6,0"         # backup: weekends
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-writer
+  cancel-in-progress: false
+
+jobs:
+  news:
+    if: vars.PM_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CLAUDE_ROUTINE_FIRE_URL: ${{ secrets.CLAUDE_ROUTINE_FIRE_URL }}
+      CLAUDE_ROUTINE_TOKEN: ${{ secrets.CLAUDE_ROUTINE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Git identity
+        run: |
+          git config user.name "paper-pm-bot"
+          git config user.email "paper-pm-bot@users.noreply.github.com"
+      - name: Fetch news
+        run: python -m pm -v news fetch --commit

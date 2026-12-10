@@ -342,6 +342,55 @@ def cmd_journal(ctx, a):
     print(path)
 
 
+def cmd_news(ctx, a):
+    from .news.job import load_news_cfg, read_watchlist, run_news
+    from .news.store import NewsStore
+    store = NewsStore(ctx.paths.state / "news")
+    if a.action == "fetch":
+        prov = None
+        try:
+            prov = _provider(ctx)
+        except Exception:
+            pass
+        r = run_news(ctx, provider=prov, notify=not a.no_notify, commit=a.commit, dry_run=a.dry_run)
+        print(f"sources {r['sources_ok']}/{r['sources_total']} · new items {r['new_items']} · alerts {len(r['alerts'])}"
+              f"{' · digest ' + str(r.get('digest_chars')) + ' chars' if r.get('digest_chars') else ''}")
+        for t in r["alerts"]:
+            print("  ! " + t)
+        if r["error"]:
+            print("✗ " + r["error"])
+            return 1
+        return 0
+    if a.action == "digest":
+        p = store.dir / "digest.md"
+        print(p.read_text() if p.exists() else "(no digest yet: run `pm news fetch`)")
+        return 0
+    if a.action == "show":
+        if not a.symbol:
+            print("pm news show SYMBOL")
+            return 2
+        sym = a.symbol.upper()
+        items = [i for i in store.load_recent(now_ist(), days=a.days) if sym in i["symbols"]]
+        items.sort(key=lambda i: i.get("published_at") or i["fetched_at"], reverse=True)
+        _print_table([{"when": (i.get("published_at") or i["fetched_at"])[:16], "sev": i["severity"],
+                       "cats": ",".join(i["categories"]), "title": i["title"][:90], "src": i.get("publisher") or i["source"],
+                       "id": i["id"]} for i in items])
+        return 0
+    if a.action == "sources":
+        h = store.load_health()
+        _print_table([{"source": k, "fails": v["fails"], "last_ok": v["ok_last"], "items": v["items"],
+                       "error": (v.get("err_last") or "")[:60]} for k, v in sorted(h.items())])
+        return 0
+    if a.action == "calendar":
+        from .news.calendar import upcoming
+        cfg = load_news_cfg(ctx)
+        cal = store.load_calendar()
+        ev = upcoming(cal, set(cal), now_ist().date(), 30)
+        _print_table(ev)
+        return 0
+    return 2
+
+
 def cmd_report(ctx, a):
     from .report import daily_report, write_exports, write_status
     snap = _live_snapshot(ctx, offline=a.offline)
@@ -395,6 +444,10 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("sync", help="commit agent work to a claude/ branch and push"); s.add_argument("-m", "--message", required=True)
     s = sub.add_parser("universe", help="refresh index constituent lists"); s.add_argument("action", choices=["refresh"])
     s = sub.add_parser("journal", help="create/open today's journal file"); s.add_argument("kind"); s.add_argument("--symbol")
+    s = sub.add_parser("news", help="news layer: fetch | digest | show SYMBOL | sources | calendar")
+    s.add_argument("action", choices=["fetch", "digest", "show", "sources", "calendar"])
+    s.add_argument("symbol", nargs="?"); s.add_argument("--days", type=int, default=3)
+    s.add_argument("--commit", action="store_true"); s.add_argument("--dry-run", action="store_true"); s.add_argument("--no-notify", action="store_true")
     s = sub.add_parser("report", help="print a daily report"); s.add_argument("--date"); s.add_argument("--offline", action="store_true")
     return p
 

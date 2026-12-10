@@ -123,6 +123,25 @@ class YahooData(MarketData):
                 "trailingEps", "freeCashflow", "totalDebt", "totalCash"]
         return {k: info.get(k) for k in keys if info.get(k) is not None}
 
+    def calendar(self, symbol: str) -> dict:
+        import yfinance as yf
+        try:
+            cal = yf.Ticker(ysym(symbol)).calendar or {}
+        except Exception as exc:
+            log.warning("calendar failed for %s: %s", symbol, exc)
+            return {}
+
+        def first_date(v):
+            vals = v if isinstance(v, (list, tuple)) else [v]
+            ds = sorted(x for x in vals if isinstance(x, date))
+            return ds[0].isoformat() if ds else None
+        today = date.today()
+        e = cal.get("Earnings Date")
+        evals = [x for x in (e if isinstance(e, (list, tuple)) else [e]) if isinstance(x, date)]
+        evals = sorted(x for x in evals if x >= today)
+        return {"earnings_date": evals[0].isoformat() if evals else None,
+                "ex_dividend": first_date(cal.get("Ex-Dividend Date"))}
+
     def official_closes(self, d: date) -> dict[str, float]:
         from .nse import bhavcopy_closes
         return bhavcopy_closes(d)

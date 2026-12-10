@@ -8,6 +8,7 @@ Goal: step back, refresh the opportunity set, rebalance, and report to the inves
    management is adding value so far.
 2. **Regime** — `pm regime`; decide the target equity exposure for next week per
    INVESTMENT_PROCESS §2.
+2b. **News and events** — `pm news digest`; review the week's red flags (`pm news show SYMBOL --days 7` per holding), upcoming results dates (`pm news calendar`), and prune/extend `research/watchlist.txt`.
 3. **Screen** — `pm screen --universe nifty500 --top 40 --json` → save a dated summary to
    `research/screens/<date>.md` (top names, sector clustering, breadth stats). Shortlist ≤ 5
    for deep research next week; record why others were rejected.

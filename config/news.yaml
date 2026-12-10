@@ -1,0 +1,102 @@
+# News layer configuration (mechanics, not investment policy). See docs/NEWS_LAYER.md.
+enabled: true
+
+limits:
+  timeout_s: 15
+  max_bytes: 3000000
+  max_items_per_feed: 200
+  retention_days: 30
+  digest_max_chars: 14000
+  item_max_age_hours: 72          # items older than this are ignored on ingest
+  alert_max_age_hours: 36         # items older than this never alert
+  max_alerts_per_run: 5
+  google_queries_max: 12          # per-company queries per run (holdings first, then watchlist)
+  workers: 6
+
+sources:
+  nse:
+    base: https://nsearchives.nseindia.com/content/RSS/
+    feeds:
+      - Online_announcements
+      - Financial_Results
+      - Board_Meetings
+      - Corporate_action
+      - InsiderTrading
+      - Sast_ReasonForEncumbrance
+      - Sast_Regulation29
+      - Daily_Buyback
+  market_news:
+    - {name: ET Markets, url: "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms"}
+    - {name: Livemint Markets, url: "https://www.livemint.com/rss/markets"}
+    - {name: Business Standard Markets, url: "https://www.business-standard.com/rss/markets-106.rss"}
+    - {name: BusinessLine Markets, url: "https://www.thehindubusinessline.com/markets/feeder/default.rss"}
+  regulators:
+    - {name: RBI Press Releases, url: "https://rbi.org.in/pressreleases_rss.xml"}
+    - {name: RBI Notifications, url: "https://rbi.org.in/notifications_rss.xml"}
+    - {name: SEBI, url: "https://www.sebi.gov.in/sebirss.xml"}
+  google_news:
+    enabled: true
+    window: 3d
+    lang: en-IN
+    region: IN
+  calendar:
+    enabled: true
+    refresh_hours: 20
+    soon_days: 7
+
+# Extra names a headline may use (the normalized legal name and a unique first word are matched automatically).
+aliases:
+  RELIANCE: ["Reliance Industries", "RIL"]
+  INFY: ["Infosys"]
+  ITC: ["ITC Ltd", "ITC Limited"]
+  HDFCBANK: ["HDFC Bank"]
+  ICICIBANK: ["ICICI Bank"]
+  SBIN: ["State Bank of India"]
+  TCS: ["Tata Consultancy Services", "TCS"]
+  LT: ["Larsen & Toubro"]
+  M&M: ["Mahindra & Mahindra"]
+  BAJFINANCE: ["Bajaj Finance"]
+
+# Transparent keyword triage. Case-insensitive regular expressions on title + summary.
+# severity: 3 adverse / review now, 2 material, 0 noise. First match per category wins; highest severity applies.
+rules:
+  - {category: fraud_probe, severity: 3, pattern: "\\b(fraud|forensic audit|misappropriat\\w*|accounting irregularit\\w*|siphon\\w*|money laundering|show[- ]cause|sebi (order|ban|probe)|barred|enforcement directorate|\\bED (raid|probe|summons)|cbi|income[- ]tax (raid|search)|search and seizure|whistleblower)\\b"}
+  - {category: solvency, severity: 3, pattern: "\\b(insolvency|nclt|ibc\\b|bankruptcy|loan default|defaults? on|debt restructuring|going concern|cirp|liquidation|wilful defaulter)\\b"}
+  - {category: governance_exit, severity: 3, pattern: "\\b(auditors? (resign\\w*|quits?)|resignation of (the )?(statutory )?(auditors?|cfo|ceo|md|chairman|managing director|chief financial officer|chief executive)|(cfo|ceo|md|chairman|managing director|chief financial officer|chief executive)( \\w+){0,2} (resigns?|quits?|steps? down|resignation))\\b"}
+  - {category: promoter_pledge, severity: 3, pattern: "\\b(pledg(e|es|ed|ing) (of )?(\\d+(\\.\\d+)? ?%|shares|equity|stake|holding)|(shares?|stake|equity|holding) (was |were |is |are )?pledged|encumbr\\w+|invok\\w+ (the )?pledge)"}
+  - {category: credit_downgrade, severity: 3, pattern: "\\b((crisil|icra|care ratings?|india ratings|fitch|moody'?s|s&p global|brickwork|acuite)\\b.{0,60}\\b(downgrad\\w+|cuts?|lowers?|negative|watch)|(downgrad\\w+|cuts?|lowers?)\\b.{0,60}\\b(credit rating|crisil|icra|care ratings?|india ratings|fitch|moody'?s|s&p global)|credit watch negative|negative outlook)\\b"}
+  - {category: analyst_downgrade, severity: 2, pattern: "\\bdowngrad\\w+\\b"}
+  - {category: profit_warning, severity: 3, pattern: "\\b(profit warning|cuts? (revenue |profit )?guidance|lowers? guidance|guidance cut|misses? estimates|weak (q[1-4]|quarter)|net loss|slips? into (a )?loss)\\b"}
+  - {category: exchange_action, severity: 3, pattern: "\\b(trading (suspended|halt\\w*)|suspension of trading|delist\\w+|\\bASM\\b|\\bGSM\\b|surveillance measure|price band (cut|revised))\\b"}
+  - {category: operational_event, severity: 2, pattern: "\\b(plant (shutdown|fire|closure)|fire at|explosion|recall\\w*|lockout|strike at|data breach|cyber ?attack)\\b"}
+  - {category: results, severity: 2, pattern: "\\b(q[1-4] ?(fy ?\\d{2})? ?results?|quarterly results|financial results|net profit|earnings|board meeting|outcome of board)\\b"}
+  - {category: corporate_action, severity: 2, pattern: "\\b(dividend|bonus issue|stock split|sub-?division|buy-?back|rights issue|qip|preferential (issue|allotment)|fund[- ]?rais\\w+|ex-date|record date)\\b"}
+  - {category: mna, severity: 2, pattern: "\\b(acquir\\w+|acquisition|merger|demerger|amalgamation|open offer|stake (sale|buy)|divest\\w*)\\b"}
+  - {category: order_win, severity: 2, pattern: "\\b(bags?|wins?|secures?|receives?) (an? )?(order|contract|loa)\\b"}
+  - {category: rating_upgrade, severity: 2, pattern: "\\b(upgrad\\w+|credit watch positive)\\b"}
+  - {category: insider_trade, severity: 2, pattern: "\\b(insider trading|promoter (buys?|sells?)|acquisition of securities|disposal of securities)\\b"}
+  - {category: listicle_noise, severity: 0, pattern: "\\b(stocks? to (buy|watch)|share price (live|today)|live (nse|bse)|top gainers|top losers|buy or sell|technical (picks|view|analysis)|stock market today|prediction for (tomorrow|today)|(golden|death) cross|intraday (low|high)|support,? (and|&)? ?resistance)\\b"}
+
+# Feed-level overrides for the official NSE feeds (whole feed means something regardless of wording).
+feed_overrides:
+  Daily_Buyback: {max_severity: 1}
+  Sast_Regulation29: {max_severity: 1, add_category: stake_change}
+  Sast_ReasonForEncumbrance: {min_severity: 3, add_category: promoter_pledge}
+  InsiderTrading: {min_severity: 2, add_category: insider_trade}
+  Financial_Results: {min_severity: 2, add_category: results}
+  Board_Meetings: {min_severity: 2, add_category: board_meeting}
+
+# Words used for the rough polarity tag (display only).
+polarity:
+  negative: [plunge, plunges, slump, tumble, crash, falls, drops, slips, sinks, downgrade, miss, probe, fraud, penalty, loss, cut, weak, selloff, warning, default]
+  positive: [surge, surges, jumps, soars, rallies, upgrade, beats, record, order win, bags, wins, rises, gains, strong, buyback, dividend]
+
+# Market/macro themes shown in the digest ("Market and macro" section).
+themes:
+  rbi_policy: "\\b(rbi|repo rate|mpc|crr|slr|monetary policy|liquidity)\\b"
+  inflation_growth: "\\b(inflation|cpi|wpi|gdp|iip|pmi)\\b"
+  us_fed_global: "\\b(fed\\b|federal reserve|us treasury|wall street|nasdaq|dow jones|ecb|bank of japan)\\b"
+  crude_commodities: "\\b(crude|brent|opec|gold|silver|natural gas)\\b"
+  rupee_flows: "\\b(rupee|usd/inr|dollar index|fii|fpi|dii|foreign (institutional )?investors?|net (buyers?|sellers?))\\b"
+  policy_regulation: "\\b(sebi|budget|gst|tariff|f&o|margin rules?|circular|master direction|framework)\\b"
+  index_levels: "\\b(sensex|nifty|bank nifty|nifty ?50)\\b"

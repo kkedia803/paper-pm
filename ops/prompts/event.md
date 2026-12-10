@@ -8,7 +8,7 @@ corporate action). The alert details arrive in a `<routine-fire-payload>` block.
 of what to look at, and confirm everything with the CLI.
 
 0. **Setup** — `pip install -q -r requirements.txt` (fresh environment every run).
-1. Read `CLAUDE.md`. Run `pm status` and `pm check` to see the real state.
+1. Read `CLAUDE.md`. Run `pm status` and `pm check` to see the real state, then `pm news digest` and `pm news show <SYMBOL>` for the symbols in the alert (news-triggered wake-ups reference item ids from the digest: verify them there and with a web search).
 2. Identify the cause: web-search news for the affected symbols / the market.
 3. Decide using INVESTMENT_PROCESS §6 (event playbook). Typical responses:
    - stop hit → confirm exit, write post-mortem, respect the cooldown; no revenge trades;

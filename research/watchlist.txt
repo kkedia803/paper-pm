@@ -1,0 +1,2 @@
+# Symbols the news layer should track in addition to current holdings.
+# One NSE symbol per line. Maintained by the PM (comments allowed).
