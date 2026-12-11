@@ -1,17 +1,17 @@
 # paper-pm — live status
 
-_As of 2026-12-11T09:32:31+05:30 · mode **PAPER** · auto-generated, do not edit._
+_As of 2026-12-11T09:47:30+05:30 · mode **PAPER** · auto-generated, do not edit._
 
 | NAV | Today | Total return | vs Nifty 50 (period) | Cash | Drawdown |
 |---:|---:|---:|---:|---:|---:|
-| **₹9,984.48** | -0.04% | -0.16% (₹-15.52) | — | ₹7,636.64 (76.5%) | -0.16% |
+| **₹9,985.68** | -0.03% | -0.14% (₹-14.32) | — | ₹7,636.64 (76.5%) | -0.14% |
 
-Nifty 50: 25721.05 (-0.01% today) · Realized P&L ₹0.00 · Costs paid ₹2.80 · Dividends ₹0.00
+Nifty 50: 25729.25 (+0.03% today) · Realized P&L ₹0.00 · Costs paid ₹2.80 · Dividends ₹0.00
 
 ## Positions
 | Symbol | Qty | Avg cost | Last | Value | Wt % | P&L | P&L % | Today | Stop | Stop dist |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| NIFTYBEES | 8 | 295.42 | 293.48 | 2,347.84 | 23.5 | -15.52 | -0.66% | -0.18% | — | — |
+| NIFTYBEES | 8 | 295.42 | 293.63 | 2,349.04 | 23.5 | -14.32 | -0.61% | -0.13% | — | — |
 
 Sector weights: ETF - Broad Market 23.5%
 
