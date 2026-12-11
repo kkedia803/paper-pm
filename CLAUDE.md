@@ -91,14 +91,10 @@ After the post-close session, mirror `exports/*.csv` into the Google Sheet whose
 `config/settings.yaml → dashboard.google_sheet_id` (tabs: Summary, Holdings, Orders, Trades,
 ClosedLots, NAV), using the Google Sheets connector. For each tab, write the CSV including its
 header row starting at A1, then clear any leftover rows below it. Values only: do not change
-tabs, notes or formatting. If the Summary tab has no chart and NAV has ≥ 2 data rows, add one
-line chart anchored at Summary!D2: domain NAV!A, series NAV!O (nav_index) and NAV!P
-(benchmark_index), headerCount 1, title "Portfolio vs Nifty 50 (rebased to 100)".
-**Every evening, after writing the NAV tab, widen the chart so the new day appears:** read it with
-`get_spreadsheet` (fields `sheets.charts.chartId`, `sheets.charts.spec`), then send `updateChartSpec`
-(`chartId`, the same `spec`) with every source range's `endRowIndex` set to the number of NAV data rows + 1
-(header row included, exclusive end). The chart's range is fixed when created and does not grow by itself.
-If the id is empty or the connector is unavailable, skip and note it in the journal.
+tabs, notes or formatting. The **Dashboard** tab (headline numbers and six charts) is made only of
+formulas that read the other tabs and its charts use whole-column ranges, so it updates itself:
+**never write to the Dashboard tab and never create or edit charts.** If the id is empty or the
+connector is unavailable, skip and note it in the journal.
 
 ## 7. When unsure
 Prefer doing nothing over doing something you cannot justify in writing. Cash is a position.

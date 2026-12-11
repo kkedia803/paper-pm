@@ -16,6 +16,6 @@ Goal: review the day, maintain risk, learn, and update the dashboard.
    `journal/lessons.md` if there is a generalisable lesson.
 5. **Journal** — `pm journal postclose`: P&L attribution (which positions drove the day vs
    Nifty), decisions taken, open questions for tomorrow.
-6. **Dashboard** — update the Google Sheet from `exports/*.csv` (CLAUDE.md §6), then widen the
-   Summary chart's ranges to the last NAV row (CLAUDE.md §6: the chart does not grow by itself).
+6. **Dashboard** — update the Google Sheet data tabs from `exports/*.csv` (CLAUDE.md §6). The Dashboard tab and
+   its charts update by themselves; do not touch them.
 7. **Commit** — `pm sync -m "postclose YYYY-MM-DD"`.
