@@ -71,3 +71,10 @@ escalation:                    # wakes the Claude PM via a scheduled task's API 
 
 dashboard:
   google_sheet_id: "1txbGTGAGdeiw_Q6oAikBF7OcaGUh_7Nm0pJxsmmhHRg"   # "paper-pm dashboard"
+
+git:
+  # Commits made in Claude sessions (interactive and scheduled PM sessions) are authored with the owner's
+  # GitHub no-reply address, so GitHub counts them on the owner's contribution graph. Bot commits
+  # (watcher, EOD, ingest, news) keep the bot identity on purpose. Empty email = use git's default.
+  session_author_name: "Claude"
+  session_author_email: "113503463+kkedia803@users.noreply.github.com"

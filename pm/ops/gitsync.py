@@ -23,6 +23,15 @@ def git(ctx: Ctx, *args: str, check: bool = True) -> subprocess.CompletedProcess
     return subprocess.run(["git", *args], cwd=ctx.root, check=check, capture_output=True, text=True)
 
 
+def session_identity(ctx: Ctx) -> list[str]:
+    """`git -c` arguments that author a Claude-session commit as the repository owner's GitHub account."""
+    g = ctx.settings.get("git", {})
+    email = (g.get("session_author_email") or "").strip()
+    if not email:
+        return []
+    return ["-c", f"user.name={g.get('session_author_name') or 'Claude'}", "-c", f"user.email={email}"]
+
+
 def current_branch(ctx: Ctx) -> str:
     return git(ctx, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
 
@@ -71,7 +80,7 @@ def agent_sync(ctx: Ctx, message: str, now: datetime | None = None) -> str:
     paths = [p for p in AGENT_PATHS if (ctx.root / p).exists()]
     git(ctx, "add", "--", *paths)
     if _staged(ctx):
-        git(ctx, "commit", "-m", message)
+        git(ctx, *session_identity(ctx), "commit", "-m", message)
     for attempt in range(4):
         r = git(ctx, "push", "-u", "origin", branch, check=False)
         if r.returncode == 0:

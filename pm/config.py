@@ -73,6 +73,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "beta_header": "experimental-cc-routine-2026-04-01",
     },
     "dashboard": {"google_sheet_id": ""},
+    "git": {"session_author_name": "Claude", "session_author_email": ""},
 }
 
 DEFAULT_POLICY: dict[str, Any] = {
