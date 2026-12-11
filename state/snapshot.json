@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11T11:32:32+05:30",
+  "as_of": "2026-12-11T11:47:27+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
@@ -32,7 +32,7 @@
       "weight_pct": 23.49,
       "unrealized": -18.8,
       "unrealized_pct": -0.8,
-      "day_change_pct": -0.32,
+      "day_change_pct": null,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -46,8 +46,8 @@
   "open_orders": [],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": 25665.85,
-    "day_change_pct": -0.22
+    "last": 25701.8,
+    "day_change_pct": -0.08
   },
   "warnings": []
 }
