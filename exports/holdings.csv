@@ -1,2 +1,2 @@
 symbol,name,sector,qty,avg_cost,last,value,weight_pct,unrealized,unrealized_pct,day_change_pct,stop,stop_distance_pct,target,held_since
-NIFTYBEES,Nippon India ETF Nifty 50 BeES,ETF - Broad Market,8,295.42,293.63,2349.04,23.52,-14.32,-0.61,-0.13,,,,2026-12-10T09:20:00+05:30
+NIFTYBEES,Nippon India ETF Nifty 50 BeES,ETF - Broad Market,8,295.42,293.69,2349.52,23.53,-13.84,-0.59,-0.11,,,,2026-12-10T09:20:00+05:30
