@@ -1,19 +1,19 @@
 {
-  "as_of": "2026-12-11T09:17:24+05:30",
+  "as_of": "2026-12-10T15:30:00+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
-  "nav": 9974.16,
+  "nav": 9988.64,
   "cash": 7636.64,
-  "cash_pct": 76.56,
-  "holdings_value": 2337.52,
+  "cash_pct": 76.45,
+  "holdings_value": 2352.0,
   "deposits": 10000.0,
-  "total_pnl": -25.84,
-  "total_return_pct": -0.26,
-  "day_change": -14.48,
-  "day_change_pct": -0.14,
+  "total_pnl": -11.36,
+  "total_return_pct": -0.11,
+  "day_change": null,
+  "day_change_pct": null,
   "peak_nav": 10000.0,
-  "drawdown_pct": -0.26,
+  "drawdown_pct": -0.11,
   "realized_pnl": 0,
   "realized_stcg": 0,
   "realized_ltcg": 0,
@@ -27,12 +27,12 @@
       "is_etf": true,
       "qty": 8,
       "avg_cost": 295.42,
-      "last": 292.19,
-      "value": 2337.52,
-      "weight_pct": 23.44,
-      "unrealized": -25.84,
-      "unrealized_pct": -1.09,
-      "day_change_pct": -0.62,
+      "last": 294.0,
+      "value": 2352.0,
+      "weight_pct": 23.55,
+      "unrealized": -11.36,
+      "unrealized_pct": -0.48,
+      "day_change_pct": -0.69,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -41,13 +41,13 @@
     }
   ],
   "sector_weights_pct": {
-    "ETF - Broad Market": 23.44
+    "ETF - Broad Market": 23.55
   },
   "open_orders": [],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": 25574.6,
-    "day_change_pct": -0.57
+    "last": 25719.45,
+    "day_change_pct": -0.94
   },
   "warnings": []
 }
