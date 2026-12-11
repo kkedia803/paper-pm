@@ -2,8 +2,11 @@
 '^' code (e.g. ^NSEI = Nifty 50). Intraday 5-minute bars are available for the last ~60 days."""
 from __future__ import annotations
 
+import atexit
 import logging
 import pickle
+import shutil
+import tempfile
 import time as _time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -14,6 +17,37 @@ from ..clock import IST
 from .base import Bar, MarketData
 
 log = logging.getLogger(__name__)
+
+
+_ISOLATED = False
+
+
+def isolate_yfinance_cache() -> None:
+    """Give this process a private yfinance cache directory.
+
+    yfinance keeps its timezone/cookie cache in SQLite under ~/.cache. Concurrent runs (a scheduled PM session
+    next to the watcher, or parallel threads) intermittently hit "database is locked". A per-process directory
+    removes the cross-process contention; it is deleted at exit.
+    """
+    global _ISOLATED
+    if _ISOLATED:
+        return
+    import yfinance as yf
+    d = tempfile.mkdtemp(prefix="pm-yf-")
+    atexit.register(shutil.rmtree, d, ignore_errors=True)
+    yf.set_tz_cache_location(d)
+    _ISOLATED = True
+
+
+def retry_locked(fn, tries: int = 4, base_delay: float = 1.0):
+    """Run fn(); retry on SQLite 'database is locked' style errors with growing backoff."""
+    for attempt in range(tries):
+        try:
+            return fn()
+        except Exception as exc:                                   # noqa: BLE001
+            if "locked" not in str(exc).lower() or attempt == tries - 1:
+                raise
+            _time.sleep(base_delay * (attempt + 1))
 
 
 def ysym(symbol: str) -> str:
@@ -39,6 +73,7 @@ def _split_download(df: pd.DataFrame, tickers: list[str]) -> dict[str, pd.DataFr
 class YahooData(MarketData):
     def __init__(self, cache_dir: Path | None = None, retries: int = 3):
         import yfinance  # noqa: F401  (fail early with a clear error if missing)
+        isolate_yfinance_cache()
         self.cache_dir = cache_dir
         self.retries = retries
 
@@ -47,8 +82,9 @@ class YahooData(MarketData):
         last_exc = None
         for attempt in range(self.retries):
             try:
-                return yf.download(tickers, group_by="ticker", auto_adjust=False, progress=False,
-                                   threads=True, **kw)
+                # Parallel threads share one SQLite cache; only use them for big batches.
+                return retry_locked(lambda: yf.download(tickers, group_by="ticker", auto_adjust=False, progress=False,
+                                                        threads=len(tickers) > 25, **kw))
             except Exception as exc:  # rate limits / transient network
                 last_exc = exc
                 _time.sleep(2 ** attempt * 2)
@@ -112,7 +148,7 @@ class YahooData(MarketData):
     def fundamentals(self, symbol: str) -> dict:
         import yfinance as yf
         try:
-            info = yf.Ticker(ysym(symbol)).info or {}
+            info = retry_locked(lambda: yf.Ticker(ysym(symbol)).info) or {}
         except Exception as exc:
             log.warning("fundamentals failed for %s: %s", symbol, exc)
             return {}

@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
 
+from .clock import session_open
 from .state import State
 
 
@@ -92,7 +93,9 @@ def evaluate(snapshot: dict, new_events: list[dict], state: State, settings: dic
                 out.append(Alert(f"{day}:overweight:{p['symbol']}", "medium",
                                  f"{p['symbol']} has drifted to {p['weight_pct']}% (limit {limit}%) — trim at next review"))
         # --- data health
-        if last_bar_time is not None and now - last_bar_time > timedelta(minutes=cfg["stale_data_minutes"]):
+        # At the open the latest complete bar is still yesterday's: measure staleness from today's open, not from it.
+        ref = max(last_bar_time, session_open(now.date())) if last_bar_time is not None else None
+        if ref is not None and now - ref > timedelta(minutes=cfg["stale_data_minutes"]):
             out.append(Alert(f"{day}:stale:{now.hour}", "medium",
                              f"Market data stale: last bar {last_bar_time.strftime('%H:%M')} IST"))
 
