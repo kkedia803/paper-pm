@@ -2,3 +2,5 @@
 
 Append one line per generalisable lesson: `YYYY-MM-DD — lesson — evidence (trade/journal link)`.
 Review weekly; repeated lessons become policy proposals.
+2026-12-12 — At ₹10k NAV the satellite universe is effectively stocks under ~₹1,000; most top screen names (₹2,000–₹57,000/share) are unbuyable or too lumpy to size by risk. Filter by price before deep research. — research/screens/2026-12-12.md
+2026-12-12 — Cash drag is the main tracking error in the ramp-up phase (-0.63% vs Nifty in 2 days at 76% cash). Research has to keep pace with the exposure ramp, or the ramp stalls. — journal/2026/12/2026-12-11-postclose.md
