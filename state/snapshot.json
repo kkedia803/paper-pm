@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11T15:30:00+05:30",
+  "as_of": "2026-12-14T09:02:31+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
@@ -10,8 +10,8 @@
   "deposits": 10000.0,
   "total_pnl": 4.64,
   "total_return_pct": 0.05,
-  "day_change": 16.0,
-  "day_change_pct": 0.16,
+  "day_change": -0.0,
+  "day_change_pct": -0.0,
   "peak_nav": 10004.64,
   "drawdown_pct": -0.0,
   "realized_pnl": 0,
@@ -32,7 +32,7 @@
       "weight_pct": 23.67,
       "unrealized": 4.64,
       "unrealized_pct": 0.2,
-      "day_change_pct": 0.66,
+      "day_change_pct": 0.0,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -43,11 +43,57 @@
   "sector_weights_pct": {
     "ETF - Broad Market": 23.67
   },
-  "open_orders": [],
+  "open_orders": [
+    {
+      "id": "O-20261212-101522-000007b5d",
+      "symbol": "JUNIORBEES",
+      "side": "BUY",
+      "type": "LIMIT",
+      "qty": 1,
+      "filled": 0,
+      "limit": 800.0,
+      "trigger": null,
+      "trail_pct": null,
+      "validity": "DAY",
+      "placed_at": "2026-12-12T10:15:22+05:30",
+      "parent_id": null,
+      "reason": "Weekly 2026-12-12: core tranche 2 (Nifty Next 50) for breadth; RISK-ON, JUNIORBEES above 50/200-DMA; lifts core to ~35% (top of band) while satellite is researched; limit ~0.6% over last close, no chase"
+    },
+    {
+      "id": "O-20261212-101523-00000a647",
+      "symbol": "NIFTYBEES",
+      "side": "BUY",
+      "type": "LIMIT",
+      "qty": 1,
+      "filled": 0,
+      "limit": 298.0,
+      "trigger": null,
+      "trail_pct": null,
+      "validity": "DAY",
+      "placed_at": "2026-12-12T10:15:23+05:30",
+      "parent_id": null,
+      "reason": "Weekly 2026-12-12: core top-up to bring core sleeve to ~35% (target 25% + 10 band); RISK-ON regime, reduces 76% cash drag; limit ~0.7% over last close"
+    },
+    {
+      "id": "O-20261214-084226-00000b869",
+      "symbol": "KOTAKBANK",
+      "side": "BUY",
+      "type": "LIMIT",
+      "qty": 4,
+      "filled": 0,
+      "limit": 521.0,
+      "trigger": null,
+      "trail_pct": null,
+      "validity": "DAY",
+      "placed_at": "2026-12-14T08:42:26+05:30",
+      "parent_id": null,
+      "reason": "Premarket 2026-12-14: satellite #1; B-grade bank, GNPA falling, PAT +29%, golden trend; thesis journal/theses/KOTAKBANK.md"
+    }
+  ],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": 25921.8,
-    "day_change_pct": 0.79
+    "last": 25942.55,
+    "day_change_pct": 0.0
   },
   "warnings": []
 }
