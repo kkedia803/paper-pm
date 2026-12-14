@@ -1,2 +1,5 @@
 ts,symbol,side,qty,price,costs,order_type,order_id,tag,reason
 2026-12-10T09:20:00+05:30,NIFTYBEES,BUY,8,295.07,2.8002,LIMIT,O-20261210-084216-0000000e5,,"Core sleeve start: RISK-ON regime (Nifty>200DMA, golden trend, VIX 14.5), account 100% cash; first tranche ~24% NAV, ETF stop optional"
+2026-12-14T09:20:00+05:30,JUNIORBEES,BUY,1,799.27,0.9481,LIMIT,O-20261212-101522-000007b5d,,"Weekly 2026-12-12: core tranche 2 (Nifty Next 50) for breadth; RISK-ON, JUNIORBEES above 50/200-DMA; lifts core to ~35% (top of band) while satellite is researched; limit ~0.6% over last close, no chase"
+2026-12-14T09:20:00+05:30,NIFTYBEES,BUY,1,297.28,0.3526,LIMIT,O-20261212-101523-00000a647,,"Weekly 2026-12-12: core top-up to bring core sleeve to ~35% (target 25% + 10 band); RISK-ON regime, reduces 76% cash drag; limit ~0.7% over last close"
+2026-12-14T09:20:00+05:30,KOTAKBANK,BUY,4,521.0,2.4721,LIMIT,O-20261214-084226-00000b869,,"Premarket 2026-12-14: satellite #1; B-grade bank, GNPA falling, PAT +29%, golden trend; thesis journal/theses/KOTAKBANK.md"

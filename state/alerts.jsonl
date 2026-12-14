@@ -1,2 +1,5 @@
 {"escalate":false,"key":"fill:E-20261210-092000-00000c987","severity":"info","text":"FILLED: BUY 8 NIFTYBEES @ ₹295.07 (costs ₹2.80) [LIMIT O-20261210-084216-0000000e5]","ts":"2026-12-10T10:11:18+05:30"}
 {"escalate":false,"key":"2026-12-11:stale:9","severity":"medium","text":"Market data stale: last bar 15:30 IST","ts":"2026-12-11T09:17:24+05:30"}
+{"escalate":false,"key":"fill:E-20261214-092000-000001262","severity":"info","text":"FILLED: BUY 1 JUNIORBEES @ ₹799.27 (costs ₹0.95) [LIMIT O-20261212-101522-000007b5d]","ts":"2026-12-14T09:32:34+05:30"}
+{"escalate":false,"key":"fill:E-20261214-092000-000018f8c","severity":"info","text":"FILLED: BUY 1 NIFTYBEES @ ₹297.28 (costs ₹0.35) [LIMIT O-20261212-101523-00000a647]","ts":"2026-12-14T09:32:34+05:30"}
+{"escalate":false,"key":"fill:E-20261214-092000-0000239a0","severity":"info","text":"FILLED: BUY 4 KOTAKBANK @ ₹521.00 (costs ₹2.47) [LIMIT O-20261214-084226-00000b869]","ts":"2026-12-14T09:32:34+05:30"}
