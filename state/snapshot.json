@@ -1,19 +1,19 @@
 {
-  "as_of": "2026-12-15T15:30:00+05:30",
+  "as_of": "2026-12-16T05:23:10+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
-  "nav": 9974.58,
+  "nav": 9968.98,
   "cash": 4452.32,
-  "cash_pct": 44.64,
-  "holdings_value": 5522.26,
+  "cash_pct": 44.66,
+  "holdings_value": 5516.66,
   "deposits": 10000.0,
-  "total_pnl": -25.42,
-  "total_return_pct": -0.25,
-  "day_change": -14.41,
-  "day_change_pct": -0.14,
+  "total_pnl": -31.02,
+  "total_return_pct": -0.31,
+  "day_change": -5.6,
+  "day_change_pct": -0.06,
   "peak_nav": 10004.64,
-  "drawdown_pct": -0.3,
+  "drawdown_pct": -0.36,
   "realized_pnl": 0,
   "realized_stcg": 0,
   "realized_ltcg": 0,
@@ -29,10 +29,10 @@
       "avg_cost": 800.22,
       "last": 795.17,
       "value": 795.17,
-      "weight_pct": 7.97,
+      "weight_pct": 7.98,
       "unrealized": -5.05,
       "unrealized_pct": -0.63,
-      "day_change_pct": 0.28,
+      "day_change_pct": 0.0,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -46,14 +46,14 @@
       "is_etf": false,
       "qty": 4,
       "avg_cost": 521.62,
-      "last": 516.2,
-      "value": 2064.8,
-      "weight_pct": 20.7,
-      "unrealized": -21.67,
-      "unrealized_pct": -1.04,
-      "day_change_pct": -1.19,
+      "last": 514.8,
+      "value": 2059.2,
+      "weight_pct": 20.66,
+      "unrealized": -27.27,
+      "unrealized_pct": -1.31,
+      "day_change_pct": 0.0,
       "stop": 491.0,
-      "stop_distance_pct": 5.13,
+      "stop_distance_pct": 4.85,
       "target": 580.0,
       "held_since": "2026-12-14T09:20:00+05:30",
       "price_is_stale": false
@@ -67,10 +67,10 @@
       "avg_cost": 295.67,
       "last": 295.81,
       "value": 2662.29,
-      "weight_pct": 26.69,
+      "weight_pct": 26.71,
       "unrealized": 1.3,
       "unrealized_pct": 0.05,
-      "day_change_pct": 0.32,
+      "day_change_pct": 0.0,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -79,8 +79,8 @@
     }
   ],
   "sector_weights_pct": {
-    "ETF - Broad Market": 34.66,
-    "Financial Services": 20.7
+    "ETF - Broad Market": 34.68,
+    "Financial Services": 20.66
   },
   "open_orders": [
     {
@@ -116,8 +116,8 @@
   ],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": 25900.6,
-    "day_change_pct": -0.12
+    "last": 25939.25,
+    "day_change_pct": 0.0
   },
   "warnings": []
 }
