@@ -1,4 +1,4 @@
 symbol,name,sector,qty,avg_cost,last,value,weight_pct,unrealized,unrealized_pct,day_change_pct,stop,stop_distance_pct,target,held_since
-JUNIORBEES,Nippon India ETF Nifty Next 50 Junior BeES,ETF - Broad Market,1,800.22,793.48,793.48,7.95,-6.74,-0.84,-0.21,,,,2026-12-14T09:20:00+05:30
-KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,4,521.62,520.95,2083.8,20.88,-2.67,-0.13,1.19,491.0,6.1,580.0,2026-12-14T09:20:00+05:30
-NIFTYBEES,Nippon India ETF Nifty 50 BeES,ETF - Broad Market,9,295.67,294.58,2651.22,26.56,-9.77,-0.37,-0.42,,,,2026-12-10T09:20:00+05:30
+JUNIORBEES,Nippon India ETF Nifty Next 50 Junior BeES,ETF - Broad Market,1,800.22,792.12,792.12,7.95,-8.1,-1.01,-0.38,,,,2026-12-14T09:20:00+05:30
+KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,4,521.62,518.3,2073.2,20.8,-13.27,-0.64,0.68,491.0,5.56,580.0,2026-12-14T09:20:00+05:30
+NIFTYBEES,Nippon India ETF Nifty 50 BeES,ETF - Broad Market,9,295.67,294.27,2648.43,26.57,-12.56,-0.47,-0.52,,,,2026-12-10T09:20:00+05:30
