@@ -1,3 +1,4 @@
 id,symbol,side,type,qty,filled,limit,trigger,trail_pct,validity,placed_at,reason
 O-20261214-092000-000034c38,KOTAKBANK,SELL,SLM,4,0,,491.0,,GTC,2026-12-14T09:20:00+05:30,stop-loss for O-20261214-084226-00000b869
 O-20261214-092000-00005a299,KOTAKBANK,SELL,LIMIT,4,0,580.0,,,GTC,2026-12-14T09:20:00+05:30,target for O-20261214-084226-00000b869
+O-20261218-084234-00000f44a,INDHOTEL,BUY,LIMIT,2,0,893.0,,,DAY,2026-12-18T08:42:34+05:30,"Satellite #2 (grade B): hospitality upcycle; pullback to 20-DMA in uptrend, stop below 20d swing low; thesis journal/theses/INDHOTEL.md"
