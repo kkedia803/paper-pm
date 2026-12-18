@@ -1,4 +1,4 @@
-# Thesis — INDHOTEL (DRAFT, no position)
+# Thesis — INDHOTEL
 
 _Drafted 2026-12-16. Not bought: risk gate blocked (max_buys_per_week 4 reached)._
 
@@ -8,10 +8,11 @@ Hospitality upcycle leader. Q2 FY27 (21 Oct): standalone PAT +36%, consolidated 
 ## Plan
 | Grade | Entry | Stop | Target | Size | Risk % NAV |
 |---|---|---|---|---|---|
-| B | LIMIT ~911 (DAY) | 872 (just below 20d swing low 874; 4.3%) | 1000 | 2 sh (~₹1,820, 18% NAV; weight-bound) | ~0.76% |
+| B | LIMIT 893 (DAY) | 872 (just below 20d swing low 875.05; 2.4%, ~1 ATR) | 1000 | 2 sh (~₹1,786, 18% NAV; weight-bound) | ~0.42% |
 
 ## Invalidation
 Close below 872; guidance cut; sharp demand slowdown in hospitality.
 
 ## Log
 - 2026-12-16: drafted; dry-run blocked by weekly buy cap. Re-check when the cap resets and chase rule (<3% gap) holds.
+- 2026-12-18: weekly buy cap rolled; dry-run passes. Price 892.3 (-1.6% on 17 Dec) has pulled back below the 20-DMA (905) in an intact uptrend (50/200-DMA 845/725), RSI 51. That is the pullback entry. Entry re-priced to LIMIT 893, stop unchanged at 872 (tighter than 2.5xATR 838). No new company news found for Dec 2026. Next results are ~Feb 2027, outside the 2-session window. Order placed.
