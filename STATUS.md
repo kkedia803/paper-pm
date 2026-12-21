@@ -1,22 +1,22 @@
 # paper-pm — live status
 
-_As of 2026-12-18T15:30:00+05:30 · mode **PAPER** · auto-generated, do not edit._
+_As of 2026-12-21T09:02:38+05:30 · mode **PAPER** · auto-generated, do not edit._
 
 | NAV | Today | Total return | vs Nifty 50 (period) | Cash | Drawdown |
 |---:|---:|---:|---:|---:|---:|
-| **₹10,005.82** | +0.57% | +0.06% (₹5.82) | +0.13% | ₹2,674.21 (26.7%) | 0.00% |
+| **₹10,016.72** | +0.11% | +0.17% (₹16.72) | +0.13% | ₹2,674.21 (26.7%) | 0.00% |
 
-Nifty 50: 25728.55 (+0.27% today) · Realized P&L ₹0.00 · Costs paid ₹8.68 · Dividends ₹0.00
+Nifty 50: 25808.1 (+0.00% today) · Realized P&L ₹0.00 · Costs paid ₹8.68 · Dividends ₹0.00
 
 ## Positions
 | Symbol | Qty | Avg cost | Last | Value | Wt % | P&L | P&L % | Today | Stop | Stop dist |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| INDHOTEL | 2 | 889.05 | 904.70 | 1,809.40 | 18.1 | +31.29 | +1.76% | +1.39% | 872.0 | 3.75% |
-| JUNIORBEES | 1 | 800.22 | 790.74 | 790.74 | 7.9 | -9.48 | -1.18% | +0.41% | — | — |
-| KOTAKBANK | 4 | 521.62 | 520.85 | 2,083.40 | 20.8 | -3.07 | -0.15% | +0.38% | 491.0 | 6.08% |
-| NIFTYBEES | 9 | 295.67 | 294.23 | 2,648.07 | 26.5 | -12.92 | -0.49% | +0.55% | — | — |
+| INDHOTEL | 2 | 889.05 | 903.95 | 1,807.90 | 18.1 | +29.79 | +1.68% | +0.00% | 872.0 | 3.66% |
+| JUNIORBEES | 1 | 800.22 | 790.74 | 790.74 | 7.9 | -9.48 | -1.18% | +0.00% | — | — |
+| KOTAKBANK | 4 | 521.62 | 523.95 | 2,095.80 | 20.9 | +9.33 | +0.45% | +0.00% | 491.0 | 6.71% |
+| NIFTYBEES | 9 | 295.67 | 294.23 | 2,648.07 | 26.4 | -12.92 | -0.49% | +0.00% | — | — |
 
-Sector weights: ETF - Broad Market 34.4%, Financial Services 20.8%, Consumer Services 18.1%
+Sector weights: ETF - Broad Market 34.3%, Financial Services 20.9%, Consumer Services 18.1%
 
 ## Open orders
 | Order | Symbol | Side | Type | Qty (filled) | Limit | Trigger | Validity | Reason |
