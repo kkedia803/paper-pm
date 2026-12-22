@@ -1,19 +1,19 @@
 {
-  "as_of": "2026-12-22T10:47:38+05:30",
+  "as_of": "2026-12-22T11:02:36+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
-  "nav": 9907.24,
+  "nav": 9905.94,
   "cash": 2674.21,
-  "cash_pct": 26.99,
-  "holdings_value": 7233.03,
+  "cash_pct": 27.0,
+  "holdings_value": 7231.73,
   "deposits": 10000.0,
-  "total_pnl": -92.76,
-  "total_return_pct": -0.93,
-  "day_change": -56.67,
-  "day_change_pct": -0.57,
+  "total_pnl": -94.06,
+  "total_return_pct": -0.94,
+  "day_change": -57.97,
+  "day_change_pct": -0.58,
   "peak_nav": 10005.82,
-  "drawdown_pct": -0.99,
+  "drawdown_pct": -1.0,
   "realized_pnl": 0,
   "realized_stcg": 0,
   "realized_ltcg": 0,
@@ -27,14 +27,14 @@
       "is_etf": false,
       "qty": 2,
       "avg_cost": 889.05,
-      "last": 886.3,
-      "value": 1772.6,
-      "weight_pct": 17.89,
-      "unrealized": -5.51,
-      "unrealized_pct": -0.31,
-      "day_change_pct": -1.46,
+      "last": 885.8,
+      "value": 1771.6,
+      "weight_pct": 17.88,
+      "unrealized": -6.51,
+      "unrealized_pct": -0.37,
+      "day_change_pct": -1.52,
       "stop": 872.0,
-      "stop_distance_pct": 1.64,
+      "stop_distance_pct": 1.58,
       "target": 1000.0,
       "held_since": "2026-12-18T09:20:00+05:30",
       "price_is_stale": false
@@ -46,12 +46,12 @@
       "is_etf": true,
       "qty": 1,
       "avg_cost": 800.22,
-      "last": 777.33,
-      "value": 777.33,
-      "weight_pct": 7.85,
-      "unrealized": -22.89,
-      "unrealized_pct": -2.86,
-      "day_change_pct": -0.65,
+      "last": 777.03,
+      "value": 777.03,
+      "weight_pct": 7.84,
+      "unrealized": -23.19,
+      "unrealized_pct": -2.9,
+      "day_change_pct": -0.69,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -98,9 +98,9 @@
     }
   ],
   "sector_weights_pct": {
-    "ETF - Broad Market": 34.25,
+    "ETF - Broad Market": 34.26,
     "Financial Services": 20.86,
-    "Consumer Services": 17.89
+    "Consumer Services": 17.88
   },
   "open_orders": [
     {
@@ -166,8 +166,8 @@
   ],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": 25447.95,
-    "day_change_pct": -0.41
+    "last": 25458.75,
+    "day_change_pct": -0.37
   },
   "warnings": []
 }
