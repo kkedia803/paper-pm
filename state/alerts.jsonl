@@ -5,3 +5,4 @@
 {"escalate":false,"key":"fill:E-20261214-092000-0000239a0","severity":"info","text":"FILLED: BUY 4 KOTAKBANK @ ₹521.00 (costs ₹2.47) [LIMIT O-20261214-084226-00000b869]","ts":"2026-12-14T09:32:34+05:30"}
 {"escalate":false,"key":"fill:E-20261218-092000-00000d306","severity":"info","text":"FILLED: BUY 2 INDHOTEL @ ₹888.00 (costs ₹2.11) [LIMIT O-20261218-084234-00000f44a]","ts":"2026-12-18T09:32:41+05:30"}
 {"escalate":false,"key":"2026-12-18:nearstop:INDHOTEL","severity":"medium","text":"INDHOTEL ₹883.95 is 1.37% above its stop ₹872.00","ts":"2026-12-18T09:47:32+05:30"}
+{"escalate":false,"key":"2026-12-22:nearstop:INDHOTEL","severity":"medium","text":"INDHOTEL ₹887.25 is 1.75% above its stop ₹872.00","ts":"2026-12-22T09:32:41+05:30"}
