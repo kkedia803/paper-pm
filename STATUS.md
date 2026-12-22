@@ -1,12 +1,12 @@
 # paper-pm — live status
 
-_As of 2026-12-22T16:21:50+05:30 · mode **PAPER** · auto-generated, do not edit._
+_As of 2026-12-22T16:46:27+05:30 · mode **PAPER** · auto-generated, do not edit._
 
 | NAV | Today | Total return | vs Nifty 50 (period) | Cash | Drawdown |
 |---:|---:|---:|---:|---:|---:|
 | **₹9,898.80** | -0.65% | -1.01% (₹-101.20) | +0.11% | ₹2,674.21 (27.0%) | -1.07% |
 
-Nifty 50: 25446.15 (-0.42% today) · Realized P&L ₹0.00 · Costs paid ₹8.68 · Dividends ₹0.00
+Nifty 50: 25445.5 (-0.42% today) · Realized P&L ₹0.00 · Costs paid ₹8.68 · Dividends ₹0.00
 
 ## Positions
 | Symbol | Qty | Avg cost | Last | Value | Wt % | P&L | P&L % | Today | Stop | Stop dist |
