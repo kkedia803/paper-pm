@@ -1,5 +1,5 @@
 symbol,name,sector,qty,avg_cost,last,value,weight_pct,unrealized,unrealized_pct,day_change_pct,stop,stop_distance_pct,target,held_since
-INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services,2,889.05,879.2,1758.4,17.85,-19.71,-1.11,-0.66,872.0,0.83,1000.0,2026-12-18T09:20:00+05:30
-JUNIORBEES,Nippon India ETF Nifty Next 50 Junior BeES,ETF - Broad Market,1,800.22,776.25,776.25,7.88,-23.97,-3.0,-0.25,,,,2026-12-14T09:20:00+05:30
-KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,4,521.62,509.8,2039.2,20.7,-47.27,-2.27,-0.16,491.0,3.83,580.0,2026-12-14T09:20:00+05:30
-NIFTYBEES,Nippon India ETF Nifty 50 BeES,ETF - Broad Market,9,295.67,289.15,2602.35,26.42,-58.64,-2.2,-0.43,,,,2026-12-10T09:20:00+05:30
+INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services,2,889.05,879.75,1759.5,17.85,-18.61,-1.05,-0.59,872.0,0.89,1000.0,2026-12-18T09:20:00+05:30
+JUNIORBEES,Nippon India ETF Nifty Next 50 Junior BeES,ETF - Broad Market,1,800.22,776.0,776.0,7.87,-24.22,-3.03,-0.29,,,,2026-12-14T09:20:00+05:30
+KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,4,521.62,510.85,2043.4,20.73,-43.07,-2.06,0.05,491.0,4.04,580.0,2026-12-14T09:20:00+05:30
+NIFTYBEES,Nippon India ETF Nifty 50 BeES,ETF - Broad Market,9,295.67,289.25,2603.25,26.41,-57.74,-2.17,-0.4,,,,2026-12-10T09:20:00+05:30
