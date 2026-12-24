@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24T16:48:57+05:30",
+  "as_of": "2026-12-24T22:24:56+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
@@ -166,7 +166,7 @@
   ],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": 25263.35,
+    "last": 25263.65,
     "day_change_pct": -0.77
   },
   "warnings": []
