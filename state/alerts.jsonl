@@ -14,3 +14,4 @@
 {"escalate":false,"key":"2026-12-25:stale:12","severity":"medium","text":"Market data stale: last bar 15:30 IST","ts":"2026-12-25T12:02:36+05:30"}
 {"escalate":false,"key":"2026-12-25:stale:13","severity":"medium","text":"Market data stale: last bar 15:30 IST","ts":"2026-12-25T13:02:40+05:30"}
 {"escalate":false,"key":"2026-12-25:stale:14","severity":"medium","text":"Market data stale: last bar 15:30 IST","ts":"2026-12-25T14:02:38+05:30"}
+{"escalate":false,"key":"2026-12-25:stale:15","severity":"medium","text":"Market data stale: last bar 15:30 IST","ts":"2026-12-25T15:02:37+05:30"}
