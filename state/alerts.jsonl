@@ -9,3 +9,4 @@
 {"escalate":false,"key":"2026-12-23:nearstop:INDHOTEL","severity":"medium","text":"INDHOTEL ₹886.85 is 1.70% above its stop ₹872.00","ts":"2026-12-23T09:17:31+05:30"}
 {"escalate":false,"key":"2026-12-24:nearstop:INDHOTEL","severity":"medium","text":"INDHOTEL ₹885.20 is 1.51% above its stop ₹872.00","ts":"2026-12-24T09:17:33+05:30"}
 {"escalate":false,"key":"2026-12-25:nearstop:INDHOTEL","severity":"medium","text":"INDHOTEL ₹879.00 is 0.80% above its stop ₹872.00","ts":"2026-12-25T09:17:35+05:30"}
+{"escalate":false,"key":"2026-12-25:stale:10","severity":"medium","text":"Market data stale: last bar 15:30 IST","ts":"2026-12-25T10:02:39+05:30"}
