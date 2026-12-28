@@ -16,3 +16,4 @@ Close below 872; guidance cut; sharp demand slowdown in hospitality.
 ## Log
 - 2026-12-16: drafted; dry-run blocked by weekly buy cap. Re-check when the cap resets and chase rule (<3% gap) holds.
 - 2026-12-18: weekly buy cap rolled; dry-run passes. Price 892.3 (-1.6% on 17 Dec) has pulled back below the 20-DMA (905) in an intact uptrend (50/200-DMA 845/725), RSI 51. That is the pullback entry. Entry re-priced to LIMIT 893, stop unchanged at 872 (tighter than 2.5xATR 838). No new company news found for Dec 2026. Next results are ~Feb 2027, outside the 2-session window. Order placed.
+- 2026-12-28: hold, stop 872 (0.8% away) unchanged. No adverse news found. Correction: trading window closed from 25 Dec, so Q3 results are likely mid-January, not Feb; decide hold/trim before then. The initial stop was 16 below the fill, under 1 ATR, so a noise stop-out is a real possibility.
