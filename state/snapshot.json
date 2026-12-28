@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-28T22:49:03+05:30",
+  "as_of": "2026-12-29T02:06:08+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
@@ -10,8 +10,8 @@
   "deposits": 10000.0,
   "total_pnl": -82.99,
   "total_return_pct": -0.83,
-  "day_change": 69.55,
-  "day_change_pct": 0.71,
+  "day_change": 0.62,
+  "day_change_pct": 0.01,
   "peak_nav": 10005.82,
   "drawdown_pct": -0.89,
   "realized_pnl": 0,
@@ -32,7 +32,7 @@
       "weight_pct": 18.17,
       "unrealized": 23.69,
       "unrealized_pct": 1.33,
-      "day_change_pct": 2.49,
+      "day_change_pct": 0.0,
       "stop": 872.0,
       "stop_distance_pct": 3.31,
       "target": 1000.0,
@@ -51,7 +51,7 @@
       "weight_pct": 7.82,
       "unrealized": -24.22,
       "unrealized_pct": -3.03,
-      "day_change_pct": -0.06,
+      "day_change_pct": 0.0,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -70,7 +70,7 @@
       "weight_pct": 20.79,
       "unrealized": -24.27,
       "unrealized_pct": -1.16,
-      "day_change_pct": 1.19,
+      "day_change_pct": 0.0,
       "stop": 491.0,
       "stop_distance_pct": 5.0,
       "target": 580.0,
@@ -89,7 +89,7 @@
       "weight_pct": 26.25,
       "unrealized": -58.19,
       "unrealized_pct": -2.19,
-      "day_change_pct": 0.12,
+      "day_change_pct": 0.0,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -167,7 +167,7 @@
   "benchmark": {
     "symbol": "^NSEI",
     "last": 25351.9,
-    "day_change_pct": 0.35
+    "day_change_pct": 0.0
   },
   "warnings": []
 }
