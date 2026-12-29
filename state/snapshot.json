@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-29T17:13:36+05:30",
+  "as_of": "2026-12-29T17:37:49+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
@@ -119,5 +119,7 @@
     "last": 25223.3,
     "day_change_pct": -0.51
   },
-  "warnings": []
+  "warnings": [
+    "2026-12-29T16:38:33+05:30 ORDER_MODIFIED E-20261229-163833-000007c29: order O-20261218-092000-00001011e is FILLED"
+  ]
 }

@@ -17,3 +17,4 @@
 {"escalate":false,"key":"2026-12-25:stale:15","severity":"medium","text":"Market data stale: last bar 15:30 IST","ts":"2026-12-25T15:02:37+05:30"}
 {"escalate":true,"key":"fill:E-20261228-092500-000003b4a","severity":"high","text":"STOP-LOSS HIT: SELL 2 INDHOTEL @ ₹879.15 (costs ₹17.16) [SLM O-20261218-092000-00001011e]","ts":"2026-12-29T17:13:36+05:30"}
 {"escalate":false,"key":"cxl:O-20261218-092000-000032926","severity":"info","text":"Order cancelled by engine: O-20261218-092000-000032926 INDHOTEL — OCO: O-20261218-092000-00001011e filled","ts":"2026-12-29T17:13:36+05:30"}
+{"escalate":false,"key":"warn:1","severity":"medium","text":"Event-log warnings (1): 2026-12-29T16:38:33+05:30 ORDER_MODIFIED E-20261229-163833-000007c29: order O-20261218-092000-00001011e is FILLED","ts":"2026-12-29T17:37:49+05:30"}
