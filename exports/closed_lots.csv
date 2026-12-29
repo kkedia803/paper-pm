@@ -1,1 +1,2 @@
 symbol,qty,buy_date,sell_date,cost,proceeds,gain,holding_days,term,exit_order_type
+INDHOTEL,2,2026-12-18T09:20:00+05:30,2026-12-28T09:25:00+05:30,889.05335,870.569,-36.968700000000126,10,STCG,SLM

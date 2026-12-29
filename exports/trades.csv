@@ -4,3 +4,4 @@ ts,symbol,side,qty,price,costs,order_type,order_id,tag,reason
 2026-12-14T09:20:00+05:30,NIFTYBEES,BUY,1,297.28,0.3526,LIMIT,O-20261212-101523-00000a647,,"Weekly 2026-12-12: core top-up to bring core sleeve to ~35% (target 25% + 10 band); RISK-ON regime, reduces 76% cash drag; limit ~0.7% over last close"
 2026-12-14T09:20:00+05:30,KOTAKBANK,BUY,4,521.0,2.4721,LIMIT,O-20261214-084226-00000b869,,"Premarket 2026-12-14: satellite #1; B-grade bank, GNPA falling, PAT +29%, golden trend; thesis journal/theses/KOTAKBANK.md"
 2026-12-18T09:20:00+05:30,INDHOTEL,BUY,2,888.0,2.1067,LIMIT,O-20261218-084234-00000f44a,,"Satellite #2 (grade B): hospitality upcycle; pullback to 20-DMA in uptrend, stop below 20d swing low; thesis journal/theses/INDHOTEL.md"
+2026-12-28T09:25:00+05:30,INDHOTEL,SELL,2,879.15,17.162,SLM,O-20261218-092000-00001011e,,stop-loss for O-20261218-084234-00000f44a
