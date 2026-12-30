@@ -23,6 +23,7 @@ Stop is just above the 20-day swing low (484) and ~2.6x ATR; 5.7% from entry (<1
 
 ## Log (append-only)
 - 2026-12-14: thesis written; order placed pre-market.
+- 2026-12-30: close 506.30 (-1.88%, day low), stop 491 (3.1% away) unchanged; +1R not reached. No confirmed news found. Hold.
 
 ## Post-mortem (on exit)
 - Entry vs exit, P&L, holding days:
