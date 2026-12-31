@@ -1,3 +1,4 @@
 id,symbol,side,type,qty,filled,limit,trigger,trail_pct,validity,placed_at,reason
 O-20261214-092000-000034c38,KOTAKBANK,SELL,SLM,4,0,,491.0,,GTC,2026-12-14T09:20:00+05:30,stop-loss for O-20261214-084226-00000b869
 O-20261214-092000-00005a299,KOTAKBANK,SELL,LIMIT,4,0,580.0,,,GTC,2026-12-14T09:20:00+05:30,target for O-20261214-084226-00000b869
+O-20261231-084432-00000ed26,ICICIBANK,BUY,LIMIT,1,0,1605.0,,,DAY,2026-12-31T08:44:32+05:30,"Premarket 2026-12-31: satellite, grade B. Pullback below 20-DMA in uptrend; Q2 PAT +20%, GNPA 1.20%. Stop 2.5xATR, ~0.7% NAV risk. See journal/theses/ICICIBANK.md"
