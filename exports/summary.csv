@@ -1,12 +1,12 @@
 metric,value
-as_of,2026-12-31T12:02:39+05:30
-nav,9809.13
+as_of,2026-12-31T12:17:32+05:30
+nav,9809.02
 cash,4415.35
 cash_pct,45.01
 deposits,10000.0
-total_pnl,-190.87
+total_pnl,-190.98
 total_return_pct,-1.91
-day_change_pct,0.28
+day_change_pct,0.27
 drawdown_pct,-1.97
 realized_pnl,-36.97
 costs_paid,25.84
