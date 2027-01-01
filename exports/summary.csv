@@ -1,10 +1,10 @@
 metric,value
-as_of,2027-01-01T12:32:32+05:30
-nav,9878.94
+as_of,2027-01-01T12:47:31+05:30
+nav,9879.18
 cash,4415.35
 cash_pct,44.69
 deposits,10000.0
-total_pnl,-121.06
+total_pnl,-120.82
 total_return_pct,-1.21
 day_change_pct,0.1
 drawdown_pct,-1.27

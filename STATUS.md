@@ -1,19 +1,19 @@
 # paper-pm — live status
 
-_As of 2027-01-01T12:32:32+05:30 · mode **PAPER** · auto-generated, do not edit._
+_As of 2027-01-01T12:47:31+05:30 · mode **PAPER** · auto-generated, do not edit._
 
 | NAV | Today | Total return | vs Nifty 50 (period) | Cash | Drawdown |
 |---:|---:|---:|---:|---:|---:|
-| **₹9,878.94** | +0.10% | -1.21% (₹-121.06) | +0.40% | ₹4,415.35 (44.7%) | -1.27% |
+| **₹9,879.18** | +0.10% | -1.21% (₹-120.82) | +0.40% | ₹4,415.35 (44.7%) | -1.27% |
 
-Nifty 50: 25298.65 (+0.16% today) · Realized P&L ₹-36.97 · Costs paid ₹25.84 · Dividends ₹0.00
+Nifty 50: 25319.6 (+0.24% today) · Realized P&L ₹-36.97 · Costs paid ₹25.84 · Dividends ₹0.00
 
 ## Positions
 | Symbol | Qty | Avg cost | Last | Value | Wt % | P&L | P&L % | Today | Stop | Stop dist |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| JUNIORBEES | 1 | 800.22 | 774.40 | 774.40 | 7.8 | -25.82 | -3.23% | -0.05% | — | — |
-| KOTAKBANK | 4 | 521.62 | 522.25 | 2,089.00 | 21.1 | +2.53 | +0.12% | +0.82% | 491.0 | 6.36% |
-| NIFTYBEES | 9 | 295.67 | 288.91 | 2,600.19 | 26.3 | -60.80 | -2.28% | +0.64% | — | — |
+| JUNIORBEES | 1 | 800.22 | 774.30 | 774.30 | 7.8 | -25.92 | -3.24% | -0.06% | — | — |
+| KOTAKBANK | 4 | 521.62 | 521.75 | 2,087.00 | 21.1 | +0.53 | +0.03% | +0.72% | 491.0 | 6.26% |
+| NIFTYBEES | 9 | 295.67 | 289.17 | 2,602.53 | 26.3 | -58.46 | -2.20% | +0.73% | — | — |
 
 Sector weights: ETF - Broad Market 34.2%, Financial Services 21.1%
 
