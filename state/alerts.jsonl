@@ -19,3 +19,4 @@
 {"escalate":false,"key":"cxl:O-20261218-092000-000032926","severity":"info","text":"Order cancelled by engine: O-20261218-092000-000032926 INDHOTEL — OCO: O-20261218-092000-00001011e filled","ts":"2026-12-29T17:13:36+05:30"}
 {"escalate":false,"key":"warn:1","severity":"medium","text":"Event-log warnings (1): 2026-12-29T16:38:33+05:30 ORDER_MODIFIED E-20261229-163833-000007c29: order O-20261218-092000-00001011e is FILLED","ts":"2026-12-29T17:37:49+05:30"}
 {"escalate":false,"key":"exp:O-20261231-084432-00000ed26","severity":"info","text":"Order expired unfilled: BUY 1/1 ICICIBANK LIMIT (O-20261231-084432-00000ed26)","ts":"2026-12-31T15:32:30+05:30"}
+{"escalate":false,"key":"exp:O-20270101-084239-00000ee90","severity":"info","text":"Order expired unfilled: BUY 1/1 ICICIBANK LIMIT (O-20270101-084239-00000ee90)","ts":"2027-01-01T15:32:30+05:30"}
