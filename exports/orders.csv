@@ -1,3 +1,4 @@
 id,symbol,side,type,qty,filled,limit,trigger,trail_pct,validity,placed_at,reason
 O-20261214-092000-000034c38,KOTAKBANK,SELL,SLM,4,0,,491.0,,GTC,2026-12-14T09:20:00+05:30,stop-loss for O-20261214-084226-00000b869
 O-20261214-092000-00005a299,KOTAKBANK,SELL,LIMIT,4,0,580.0,,,GTC,2026-12-14T09:20:00+05:30,target for O-20261214-084226-00000b869
+O-20270101-084239-00000ee90,ICICIBANK,BUY,LIMIT,1,0,1605.0,,,DAY,2027-01-01T08:42:39+05:30,"Pullback re-bid below prior close 1623.8; uptrend intact, Q2 PAT +20% (thesis). Limit only: no chase."
