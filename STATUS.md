@@ -1,6 +1,6 @@
 # paper-pm — live status
 
-_As of 2027-01-01T17:23:30+05:30 · mode **PAPER** · auto-generated, do not edit._
+_As of 2027-01-01T17:51:04+05:30 · mode **PAPER** · auto-generated, do not edit._
 
 | NAV | Today | Total return | vs Nifty 50 (period) | Cash | Drawdown |
 |---:|---:|---:|---:|---:|---:|
