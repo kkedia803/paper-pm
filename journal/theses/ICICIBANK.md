@@ -28,6 +28,7 @@ Q3 on 16 Jan 2027 (yfinance calendar, marked not an estimate). Decide hold/exit 
 ## Log (append-only)
 - 2026-12-31: thesis written; order placed pre-market.
 - 2026-12-31 (post-close): LIMIT 1605 expired unfilled (day low 1618.40, close 1623.80). No position. Pre-market decides whether to re-bid.
+- 2027-01-01 (pre-market): re-bid LIMIT 1605 DAY, stop 1535, target 1750 (unchanged). No thesis-breaking news found; Brent +7% and US 10y ~5.2% are a macro headwind, so the bid stays below the prior close (1623.8).
 
 ## Post-mortem (on exit)
 - Entry vs exit, P&L, holding days:
