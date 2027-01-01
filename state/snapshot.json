@@ -1,19 +1,19 @@
 {
-  "as_of": "2027-01-01T09:17:27+05:30",
+  "as_of": "2027-01-01T09:32:36+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
-  "nav": 9840.27,
+  "nav": 9839.38,
   "cash": 4415.35,
   "cash_pct": 44.87,
-  "holdings_value": 5424.92,
+  "holdings_value": 5424.03,
   "deposits": 10000.0,
-  "total_pnl": -159.73,
-  "total_return_pct": -1.6,
-  "day_change": -29.21,
+  "total_pnl": -160.62,
+  "total_return_pct": -1.61,
+  "day_change": -30.1,
   "day_change_pct": -0.3,
   "peak_nav": 10005.82,
-  "drawdown_pct": -1.65,
+  "drawdown_pct": -1.66,
   "realized_pnl": -36.97,
   "realized_stcg": -36.97,
   "realized_ltcg": 0,
@@ -27,10 +27,10 @@
       "is_etf": true,
       "qty": 1,
       "avg_cost": 800.22,
-      "last": 772.1,
-      "value": 772.1,
+      "last": 772.11,
+      "value": 772.11,
       "weight_pct": 7.85,
-      "unrealized": -28.12,
+      "unrealized": -28.11,
       "unrealized_pct": -3.51,
       "day_change_pct": -0.35,
       "stop": null,
@@ -65,12 +65,12 @@
       "is_etf": true,
       "qty": 9,
       "avg_cost": 295.67,
-      "last": 287.58,
-      "value": 2588.22,
+      "last": 287.48,
+      "value": 2587.32,
       "weight_pct": 26.3,
-      "unrealized": -72.77,
-      "unrealized_pct": -2.73,
-      "day_change_pct": 0.17,
+      "unrealized": -73.67,
+      "unrealized_pct": -2.77,
+      "day_change_pct": 0.14,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -79,7 +79,7 @@
     }
   ],
   "sector_weights_pct": {
-    "ETF - Broad Market": 34.15,
+    "ETF - Broad Market": 34.14,
     "Financial Services": 20.98
   },
   "open_orders": [
@@ -131,8 +131,8 @@
   ],
   "benchmark": {
     "symbol": "^NSEI",
-    "last": 25198.55,
-    "day_change_pct": -0.24
+    "last": 25185.35,
+    "day_change_pct": -0.29
   },
   "warnings": [
     "2026-12-29T16:38:33+05:30 ORDER_MODIFIED E-20261229-163833-000007c29: order O-20261218-092000-00001011e is FILLED"
