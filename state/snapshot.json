@@ -1,5 +1,5 @@
 {
-  "as_of": "2027-01-01T23:24:53+05:30",
+  "as_of": "2027-01-01T15:30:00+05:30",
   "mode": "paper",
   "paused": false,
   "pause_reason": "",
@@ -51,7 +51,7 @@
       "weight_pct": 21.0,
       "unrealized": -14.27,
       "unrealized_pct": -0.68,
-      "day_change_pct": 0.01,
+      "day_change_pct": -0.7,
       "stop": 491.0,
       "stop_distance_pct": 5.51,
       "target": 580.0,
@@ -70,7 +70,7 @@
       "weight_pct": 26.39,
       "unrealized": -57.29,
       "unrealized_pct": -2.15,
-      "day_change_pct": 0.77,
+      "day_change_pct": 0.43,
       "stop": null,
       "stop_distance_pct": null,
       "target": null,
@@ -117,7 +117,7 @@
   "benchmark": {
     "symbol": "^NSEI",
     "last": 25293.15,
-    "day_change_pct": 0.14
+    "day_change_pct": -0.07
   },
   "warnings": [
     "2026-12-29T16:38:33+05:30 ORDER_MODIFIED E-20261229-163833-000007c29: order O-20261218-092000-00001011e is FILLED"
